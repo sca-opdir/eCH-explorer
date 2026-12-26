@@ -1,0 +1,341 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>eCH-0264 Explorer</title>
+
+    <script src="https://cdn.jsdelivr.net/npm/n3@1.26.0/browser/n3.min.js"></script>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 30px;
+            color: #263238;
+            background: #f5f7f8;
+        }
+
+        h1 {
+            color: #245c43;
+        }
+
+        input, select, button {
+            padding: 10px;
+            margin: 5px 5px 15px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+
+        input {
+            width: 300px;
+            max-width: 90%;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+        }
+
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+            vertical-align: top;
+        }
+
+        th {
+            background: #245c43;
+            color: white;
+        }
+
+        tr:nth-child(even) {
+            background: #f0f4f2;
+        }
+
+        .uuid {
+            font-size: 11px;
+            color: #777;
+            overflow-wrap: anywhere;
+        }
+
+        #status {
+            margin: 15px 0;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>eCH-0264 Explorer</h1>
+    <p>Conditions du contrôle ÖLN / PER</p>
+
+    <input id="search"
+           placeholder="Rechercher une condition...">
+
+    <select id="language">
+        <option value="fr">Français</option>
+        <option value="de">Deutsch</option>
+        <option value="it">Italiano</option>
+    </select>
+
+    <label>
+        <input type="checkbox"
+               id="showIds"
+               style="width:auto">
+        Afficher les UUID
+    </label>
+
+    <div id="status">Chargement des données...</div>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Condition</th>
+                <th>Programmes</th>
+                <th>Références légales</th>
+            </tr>
+        </thead>
+        <tbody id="results"></tbody>
+    </table>
+
+    <script>
+        const OWNER = "blw-ofag-ufag";
+        const REPO = "eCH-0264";
+        const BRANCH = "main";
+
+        const BASE =
+            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
+
+        const ECH =
+            "https://agriculture.ld.admin.ch/eCH-0264/1/";
+
+        const SCHEMA = "http://schema.org/";
+        const RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
+        const PROV = "http://www.w3.org/ns/prov#";
+
+        const store = new N3.Store();
+        const { namedNode } = N3.DataFactory;
+
+        let conditions = [];
+
+        async function loadTTL(path) {
+            const response = await fetch(BASE + path);
+
+            if (!response.ok) {
+                throw new Error(
+                    `${path} : erreur HTTP ${response.status}`
+                );
+            }
+
+            const text = await response.text();
+
+            const parser = new N3.Parser({
+                baseIRI: BASE + path
+            });
+
+            store.addQuads(parser.parse(text));
+        }
+
+        function getObjects(subject, predicate) {
+            return store.getObjects(
+                namedNode(subject),
+                namedNode(predicate),
+                null
+            );
+        }
+
+        function getLabel(uri, lang) {
+            const labels = getObjects(
+                uri,
+                SCHEMA + "name"
+            );
+
+            return labels.find(x => x.language === lang)?.value
+                ?? labels.find(x => x.language === "de")?.value
+                ?? labels[0]?.value
+                ?? uri.split("/").pop();
+        }
+
+        function getShortName(uri, lang) {
+            const labels = getObjects(
+                uri,
+                SCHEMA + "alternateName"
+            );
+
+            return labels.find(x => x.language === lang)?.value
+                ?? "";
+        }
+
+        function escapeHTML(value) {
+            const element = document.createElement("div");
+            element.textContent = value;
+            return element.innerHTML;
+        }
+
+        function render() {
+            const lang =
+                document.getElementById("language").value;
+
+            const search =
+                document.getElementById("search")
+                    .value.toLowerCase();
+
+            const showIds =
+                document.getElementById("showIds").checked;
+
+            const tbody =
+                document.getElementById("results");
+
+            tbody.innerHTML = "";
+
+            let count = 0;
+
+            for (const condition of conditions) {
+
+                const name = getLabel(condition, lang);
+
+                const programs = getObjects(
+                    condition,
+                    ECH + "appliesTo"
+                );
+
+                const passages = getObjects(
+                    condition,
+                    PROV + "wasDerivedFrom"
+                );
+
+                const programNames = programs.map(p => {
+                    const label = getLabel(p.value, lang);
+                    const short = getShortName(p.value, lang);
+
+                    return short
+                        ? `${label} (${short})`
+                        : label;
+                });
+
+                const searchable = [
+                    name,
+                    condition,
+                    ...programNames
+                ].join(" ").toLowerCase();
+
+                if (!searchable.includes(search)) {
+                    continue;
+                }
+
+                count++;
+
+                const row = document.createElement("tr");
+
+                row.innerHTML = `
+                    <td>
+                        ${escapeHTML(name)}
+                        ${showIds ? `
+                            <div class="uuid">
+                                ${escapeHTML(condition)}
+                            </div>
+                        ` : ""}
+                    </td>
+
+                    <td>
+                        ${programs.map((p, i) => `
+                            <div>
+                                ${escapeHTML(programNames[i])}
+                                ${showIds ? `
+                                    <div class="uuid">
+                                        ${escapeHTML(p.value)}
+                                    </div>
+                                ` : ""}
+                            </div>
+                        `).join("<hr>")}
+                    </td>
+
+                    <td>
+                        ${passages.length} passage(s)
+                        ${showIds ? passages.map(p => `
+                            <div class="uuid">
+                                ${escapeHTML(p.value)}
+                            </div>
+                        `).join("") : ""}
+                    </td>
+                `;
+
+                tbody.appendChild(row);
+            }
+
+            document.getElementById("status").textContent =
+                `${count} condition(s) — ${store.size} triplets RDF chargés`;
+        }
+
+        async function init() {
+            try {
+                // Recherche du fichier des programmes
+                // dans le dépôt officiel.
+
+                const api =
+                    `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
+
+                const response = await fetch(api);
+
+                if (!response.ok) {
+                    throw new Error(
+                        `API GitHub : HTTP ${response.status}`
+                    );
+                }
+
+                const data = await response.json();
+
+                const programsFile = data.tree.find(
+                    f => f.type === "blob"
+                        && f.path.startsWith("src/rdf/data/")
+                        && f.path.endsWith("/programs.ttl")
+                );
+
+                if (!programsFile) {
+                    throw new Error(
+                        "Fichier programs.ttl introuvable"
+                    );
+                }
+
+                // Chargement des deux fichiers RDF.
+
+                await loadTTL(programsFile.path);
+
+                await loadTTL(
+                    "src/rdf/data/conditions/oeln.ttl"
+                );
+
+                // Identification des instances Condition.
+
+                conditions = store.getSubjects(
+                    namedNode(RDF + "type"),
+                    namedNode(ECH + "Condition"),
+                    null
+                ).map(node => node.value);
+
+                render();
+
+            } catch (error) {
+                document.getElementById("status").textContent =
+                    "Erreur : " + error.message;
+
+                console.error(error);
+            }
+        }
+
+        document.getElementById("search")
+            .addEventListener("input", render);
+
+        document.getElementById("language")
+            .addEventListener("change", render);
+
+        document.getElementById("showIds")
+            .addEventListener("change", render);
+
+        init();
+    </script>
+
+</body>
+</html>
