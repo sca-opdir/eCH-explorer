@@ -1,341 +1,114 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>eCH-0264 Explorer</title>
-
-    <script src="https://cdn.jsdelivr.net/npm/n3@1.26.0/browser/n3.min.js"></script>
-
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 30px;
-            color: #263238;
-            background: #f5f7f8;
-        }
-
-        h1 {
-            color: #245c43;
-        }
-
-        input, select, button {
-            padding: 10px;
-            margin: 5px 5px 15px 0;
-            border: 1px solid #ccc;
-            border-radius: 5px;
-        }
-
-        input {
-            width: 300px;
-            max-width: 90%;
-        }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            background: white;
-        }
-
-        th, td {
-            padding: 12px;
-            border: 1px solid #ddd;
-            text-align: left;
-            vertical-align: top;
-        }
-
-        th {
-            background: #245c43;
-            color: white;
-        }
-
-        tr:nth-child(even) {
-            background: #f0f4f2;
-        }
-
-        .uuid {
-            font-size: 11px;
-            color: #777;
-            overflow-wrap: anywhere;
-        }
-
-        #status {
-            margin: 15px 0;
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Explorateur eCH-0264</title>
+<script src="https://cdn.jsdelivr.net/npm/n3@1.26.0/browser/n3.min.js"></script>
+<style>
+:root{--red:#D52826;--red-dark:#AA201E;--red-soft:#fff1f0;--ink:#262626;--muted:#626262;--line:#dfdfdd;--bg:#F3F3F2;--white:#fff;--shadow:0 5px 20px #1c222b0d}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:var(--red-dark);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed8395;outline-offset:2px}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:4px;padding:8px 12px}button:hover:not(:disabled){border-color:var(--red);color:var(--red-dark)}.primary{background:var(--red);color:#fff;border-color:var(--red)}.primary:hover:not(:disabled){background:var(--red-dark);color:#fff}.ghost{background:transparent}.linkbtn{border:0;padding:0;background:none;color:var(--red-dark);text-align:left;overflow-wrap:anywhere}.linkbtn:hover{text-decoration:underline}.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}.mono{font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.wrap{overflow-wrap:anywhere;white-space:pre-wrap}.hidden,[hidden]{display:none!important}
+header{background:white;border-top:6px solid var(--red);border-bottom:1px solid var(--line);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand-mark{width:42px;height:42px;display:grid;place-items:center;background:var(--red);color:white;border-radius:4px;font-weight:bold;font-size:19px;letter-spacing:-1px;flex:none}.brand h1{font-size:23px;line-height:1.2;margin:0;letter-spacing:-.45px}.brand p{margin:3px 0 0;font-size:12px;color:var(--muted)}.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.header-actions a{font-size:13px}.branch{font-family:monospace;background:#f1f2f3;padding:3px 7px;border-radius:3px}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 91px)}aside{background:#fff;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;position:sticky;top:91px;height:calc(100vh - 91px);overflow:auto}.aside-head{padding:23px 18px 13px;position:sticky;top:0;background:#fff;z-index:2}.aside-head h2{font-size:16px;margin:0 0 12px}.search{display:flex;gap:8px;align-items:center;border:1px solid #c7ccd2;background:#fff;border-radius:4px;padding:0 11px}.search:focus-within{border-color:var(--red);box-shadow:0 0 0 2px #D5282618}.search input{border:0;outline:0!important;background:transparent;width:100%;min-width:0;padding:10px 0}.search span{color:#7d8187;font-size:17px}.switches{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap;font-size:12px;color:var(--muted)}input[type=checkbox]{accent-color:var(--red)}.tree{padding:0 10px 20px;overflow:auto;flex:1}.tree-row{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;border-radius:4px;gap:6px;padding:7px 6px;line-height:1.3;min-height:32px}.tree-row:hover{background:#f3f4f5;color:var(--ink)!important}.tree-row.active{background:var(--red-soft);box-shadow:inset 3px 0 var(--red);color:var(--red-dark);font-weight:bold}.tree-row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.tree-row .count{font-size:11px;color:#777}.tree-row .icon{width:15px;flex:none;text-align:center;color:#787e85;font-size:12px}.tree-row.active .icon{color:var(--red)}.tree-item{display:flex;align-items:center}.tree-toggle{border:none;background:none;padding:5px 3px;width:19px;min-width:19px;color:#737980;font-size:11px}.tree-toggle:hover{background:#f1f2f3}.tree-item .tree-row{min-width:0}.status-side{border-top:1px solid var(--line);padding:13px 18px;font-size:12px;color:var(--muted)}.status-dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#8b929a}.status-dot.ok{background:#26824c}.status-dot.warn{background:#b06d10}.status-dot.busy{background:var(--red);animation:pulse 1.3s infinite}@keyframes pulse{50%{opacity:.3}}main{padding:28px 32px 40px;min-width:0;max-width:1900px;width:100%}.crumb{font-size:12px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:12px}.crumb button{font-size:12px;border:0;background:none;padding:0;color:var(--red-dark)}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}.heading h2{font-size:30px;line-height:1.15;letter-spacing:-.65px;margin:0 0 6px}.heading p{margin:0;color:var(--muted);font-size:13px}.heading a{white-space:nowrap;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}.stat{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px;min-width:0;box-shadow:var(--shadow)}.stat strong{display:block;font-size:27px;letter-spacing:-.5px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted);display:block;margin-top:6px}.stat:first-child{border-top:3px solid var(--red);padding-top:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow);overflow:hidden}.tabs{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 16px;gap:20px;overflow:auto}.tabs button{padding:15px 3px 13px;font-weight:bold;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;font-size:14px}.tabs button.active{border-bottom-color:var(--red);color:var(--red-dark)}.filters{padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filters .search{flex:1;min-width:190px}.filters select{max-width:260px}.filters select,header select{border:1px solid #c7ccd2;border-radius:4px;background:white;padding:9px 28px 9px 10px;color:var(--ink)}.results-info{padding:0 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.results-info label{white-space:nowrap}.table-wrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}th{background:#f1f2f3;font-size:12px;font-weight:bold;color:#525961;letter-spacing:.15px;padding:12px 15px;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}td{padding:14px 15px;border-bottom:1px solid #edf0f2;vertical-align:top;overflow-wrap:anywhere}tbody tr:hover{background:#fbf9f9}td .main-label{font-weight:bold;font-size:14px;color:var(--red-dark);line-height:1.5}.subline{display:block;font-size:11px;margin-top:3px;color:var(--muted);overflow-wrap:anywhere}.type{display:inline-block;padding:4px 8px;background:#f0f1f3;border:1px solid #e5e7e9;border-radius:3px;color:#444c56;font-size:11px;margin:0 4px 4px 0;max-width:100%;overflow-wrap:anywhere}.number{font-variant-numeric:tabular-nums}.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.pager div{display:flex;align-items:center;gap:8px}.empty{text-align:center;padding:50px 20px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:5px}.source-tools{display:flex;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap}.source-tools .small{flex:1}.source-pre{padding:18px;margin:0;overflow:auto;max-height:650px;background:#f7f8f9;border-top:1px solid var(--line);font:12px/1.7 ui-monospace,Consolas,monospace;tab-size:4;white-space:pre}.notice{padding:12px 16px;border-left:4px solid #c48827;background:#fff8e9;margin-bottom:16px;color:#61471c;font-size:13px;overflow-wrap:anywhere}.notice.error{border-color:var(--red);background:var(--red-soft);color:var(--red-dark)}.notice progress{display:block;width:100%;height:8px;margin-top:8px;accent-color:var(--red)}.notice details{margin-top:5px}.notice ul{max-height:180px;overflow:auto;padding-left:20px}.notice:empty{display:none}.overlay{position:fixed;inset:0;background:#161b2280;z-index:20;display:flex;justify-content:flex-end}.drawer{width:min(640px,100%);height:100%;background:#fff;overflow:auto;box-shadow:-10px 0 40px #0003;padding:0 0 20px}.drawer-top{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:15px 22px;border-top:5px solid var(--red);border-bottom:1px solid var(--line)}.drawer-main{padding:22px}.drawer-main h2{font-size:24px;line-height:1.3;letter-spacing:-.3px;margin:8px 0;overflow-wrap:anywhere}.drawer-main h3{font-size:16px;margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:8px}.drawer-main .iri{padding:10px 12px;background:#f4f5f6;border-radius:4px;overflow-wrap:anywhere;margin:12px 0}.drawer-main .iri .mono{margin:5px 0}.prop{display:grid;grid-template-columns:minmax(95px,34%) minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #eef0f2}.prop-name{font-weight:bold;overflow-wrap:anywhere;font-size:13px}.value-row{margin-bottom:6px;overflow-wrap:anywhere}.value-row:last-child{margin:0}.tag{font:10px ui-monospace,monospace;border:1px solid #dde0e3;color:#747b83;border-radius:3px;margin-left:5px;padding:2px 4px;white-space:nowrap}.filelink{display:block;font-size:12px;margin:2px 0;overflow-wrap:anywhere}.relation-diagram{display:flex;flex-direction:column;align-items:stretch;gap:8px;background:#f7f8f9;padding:14px;border:1px solid var(--line);border-radius:5px}.relation-center{background:var(--red);color:white;padding:10px 12px;border-radius:4px;text-align:center;font-weight:bold;overflow-wrap:anywhere}.relation-line{display:grid;grid-template-columns:minmax(80px,43%) minmax(0,1fr);gap:10px;align-items:center}.relation-pred{font-size:11px;text-align:right;color:var(--muted);overflow-wrap:anywhere}.relation-node{padding:7px;background:white;border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}.toast{position:fixed;bottom:20px;right:20px;padding:12px 18px;border-radius:5px;background:#24282d;color:white;z-index:50;box-shadow:var(--shadow)}footer{color:var(--muted);font-size:12px;margin-top:19px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}#mobileFiles{display:none}
+@media(max-width:1050px){.layout{grid-template-columns:250px minmax(0,1fr)}main{padding:24px 20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:15px 20px}.brand h1{font-size:20px}td,th{padding:11px 10px}}@media(max-width:760px){header{position:static;flex-wrap:wrap;padding:12px 15px;gap:12px}.header-actions{justify-content:flex-start}.brand-mark{width:36px;height:36px}.layout{display:block}aside{position:static;height:auto;max-height:45vh;border-right:none;border-bottom:1px solid var(--line)}aside.collapsed{display:none}#mobileFiles{display:inline-block}main{padding:18px 12px}.heading{align-items:flex-start;flex-direction:column}.heading h2{font-size:25px}.stat{padding:12px}.stat strong{font-size:22px}.filters{padding:12px}.filters select{max-width:100%;flex:1}.table-wrap table{min-width:650px}.tabs{padding:0 12px;gap:16px}.drawer-main{padding:17px}.prop{grid-template-columns:1fr;gap:4px}}
+</style>
 </head>
-
 <body>
-
-    <h1>eCH-0264 Explorer</h1>
-    <p>Conditions du contrôle ÖLN / PER</p>
-
-    <input id="search"
-           placeholder="Rechercher une condition...">
-
-    <select id="language">
-        <option value="fr">Français</option>
-        <option value="de">Deutsch</option>
-        <option value="it">Italiano</option>
-    </select>
-
-    <label>
-        <input type="checkbox"
-               id="showIds"
-               style="width:auto">
-        Afficher les UUID
-    </label>
-
-    <div id="status">Chargement des données...</div>
-
-    <table>
-        <thead>
-            <tr>
-                <th>Condition</th>
-                <th>Programmes</th>
-                <th>Références légales</th>
-            </tr>
-        </thead>
-        <tbody id="results"></tbody>
-    </table>
-
-    <script>
-        const OWNER = "blw-ofag-ufag";
-        const REPO = "eCH-0264";
-        const BRANCH = "main";
-
-        const BASE =
-            `https://raw.githubusercontent.com/${OWNER}/${REPO}/${BRANCH}/`;
-
-        const ECH =
-            "https://agriculture.ld.admin.ch/eCH-0264/1/";
-
-        const SCHEMA = "http://schema.org/";
-        const RDF = "http://www.w3.org/1999/02/22-rdf-syntax-ns#";
-        const PROV = "http://www.w3.org/ns/prov#";
-
-        const store = new N3.Store();
-        const { namedNode } = N3.DataFactory;
-
-        let conditions = [];
-
-        async function loadTTL(path) {
-            const response = await fetch(BASE + path);
-
-            if (!response.ok) {
-                throw new Error(
-                    `${path} : erreur HTTP ${response.status}`
-                );
-            }
-
-            const text = await response.text();
-
-            const parser = new N3.Parser({
-                baseIRI: BASE + path
-            });
-
-            store.addQuads(parser.parse(text));
-        }
-
-        function getObjects(subject, predicate) {
-            return store.getObjects(
-                namedNode(subject),
-                namedNode(predicate),
-                null
-            );
-        }
-
-        function getLabel(uri, lang) {
-            const labels = getObjects(
-                uri,
-                SCHEMA + "name"
-            );
-
-            return labels.find(x => x.language === lang)?.value
-                ?? labels.find(x => x.language === "de")?.value
-                ?? labels[0]?.value
-                ?? uri.split("/").pop();
-        }
-
-        function getShortName(uri, lang) {
-            const labels = getObjects(
-                uri,
-                SCHEMA + "alternateName"
-            );
-
-            return labels.find(x => x.language === lang)?.value
-                ?? "";
-        }
-
-        function escapeHTML(value) {
-            const element = document.createElement("div");
-            element.textContent = value;
-            return element.innerHTML;
-        }
-
-        function render() {
-            const lang =
-                document.getElementById("language").value;
-
-            const search =
-                document.getElementById("search")
-                    .value.toLowerCase();
-
-            const showIds =
-                document.getElementById("showIds").checked;
-
-            const tbody =
-                document.getElementById("results");
-
-            tbody.innerHTML = "";
-
-            let count = 0;
-
-            for (const condition of conditions) {
-
-                const name = getLabel(condition, lang);
-
-                const programs = getObjects(
-                    condition,
-                    ECH + "appliesTo"
-                );
-
-                const passages = getObjects(
-                    condition,
-                    PROV + "wasDerivedFrom"
-                );
-
-                const programNames = programs.map(p => {
-                    const label = getLabel(p.value, lang);
-                    const short = getShortName(p.value, lang);
-
-                    return short
-                        ? `${label} (${short})`
-                        : label;
-                });
-
-                const searchable = [
-                    name,
-                    condition,
-                    ...programNames
-                ].join(" ").toLowerCase();
-
-                if (!searchable.includes(search)) {
-                    continue;
-                }
-
-                count++;
-
-                const row = document.createElement("tr");
-
-                row.innerHTML = `
-                    <td>
-                        ${escapeHTML(name)}
-                        ${showIds ? `
-                            <div class="uuid">
-                                ${escapeHTML(condition)}
-                            </div>
-                        ` : ""}
-                    </td>
-
-                    <td>
-                        ${programs.map((p, i) => `
-                            <div>
-                                ${escapeHTML(programNames[i])}
-                                ${showIds ? `
-                                    <div class="uuid">
-                                        ${escapeHTML(p.value)}
-                                    </div>
-                                ` : ""}
-                            </div>
-                        `).join("<hr>")}
-                    </td>
-
-                    <td>
-                        ${passages.length} passage(s)
-                        ${showIds ? passages.map(p => `
-                            <div class="uuid">
-                                ${escapeHTML(p.value)}
-                            </div>
-                        `).join("") : ""}
-                    </td>
-                `;
-
-                tbody.appendChild(row);
-            }
-
-            document.getElementById("status").textContent =
-                `${count} condition(s) — ${store.size} triplets RDF chargés`;
-        }
-
-        async function init() {
-            try {
-                // Recherche du fichier des programmes
-                // dans le dépôt officiel.
-
-                const api =
-                    `https://api.github.com/repos/${OWNER}/${REPO}/git/trees/${BRANCH}?recursive=1`;
-
-                const response = await fetch(api);
-
-                if (!response.ok) {
-                    throw new Error(
-                        `API GitHub : HTTP ${response.status}`
-                    );
-                }
-
-                const data = await response.json();
-
-                const programsFile = data.tree.find(
-                    f => f.type === "blob"
-                        && f.path.startsWith("src/rdf/data/")
-                        && f.path.endsWith("/programs.ttl")
-                );
-
-                if (!programsFile) {
-                    throw new Error(
-                        "Fichier programs.ttl introuvable"
-                    );
-                }
-
-                // Chargement des deux fichiers RDF.
-
-                await loadTTL(programsFile.path);
-
-                await loadTTL(
-                    "src/rdf/data/conditions/oeln.ttl"
-                );
-
-                // Identification des instances Condition.
-
-                conditions = store.getSubjects(
-                    namedNode(RDF + "type"),
-                    namedNode(ECH + "Condition"),
-                    null
-                ).map(node => node.value);
-
-                render();
-
-            } catch (error) {
-                document.getElementById("status").textContent =
-                    "Erreur : " + error.message;
-
-                console.error(error);
-            }
-        }
-
-        document.getElementById("search")
-            .addEventListener("input", render);
-
-        document.getElementById("language")
-            .addEventListener("change", render);
-
-        document.getElementById("showIds")
-            .addEventListener("change", render);
-
-        init();
-    </script>
-
+<header>
+<div class="brand"><div class="brand-mark" aria-hidden="true">eCH</div><div><h1>Explorateur eCH-0264</h1><p>Norme d'échange de données de contrôle agricole</p></div></div>
+<div class="header-actions"><button id="mobileFiles">Fichiers</button><a href="https://github.com/blw-ofag-ufag/eCH-0264" target="_blank" rel="noopener">Dépôt GitHub ↗</a><span class="branch" title="Branche du dépôt">main</span><label class="small" for="lang">Libellés</label><select id="lang"><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option><option value="en">EN</option><option value="rm">RM</option></select><button id="reload" title="Recharger le dépôt">↻ Actualiser</button></div>
+</header>
+<div class="layout">
+<aside id="sidebar"><div class="aside-head"><h2>Fichiers du dépôt</h2><label class="search"><span aria-hidden="true">⌕</span><input id="fileSearch" placeholder="Rechercher un fichier…" aria-label="Rechercher un fichier"></label><div class="switches"><label><input type="checkbox" id="rdfOnly" checked> RDF uniquement</label><button id="allFiles" class="linkbtn">Tout le dépôt</button></div></div><nav id="tree" class="tree" aria-label="Arborescence"><div class="empty">Chargement du dépôt…</div></nav><div class="status-side"><span id="dot" class="status-dot busy"></span><span id="statusText" role="status">Connexion à GitHub…</span></div></aside>
+<main>
+<div id="notice" class="notice" hidden></div>
+<div id="crumb" class="crumb">Dépôt eCH-0264</div>
+<div class="heading"><div><h2 id="scopeTitle">Exploration du dépôt</h2><p id="scopeDesc">Chargement des données depuis GitHub</p></div><a id="scopeLink" href="https://github.com/blw-ofag-ufag/eCH-0264" target="_blank" rel="noopener">Ouvrir sur GitHub ↗</a></div>
+<div class="stats" id="stats"><div class="stat"><strong id="statFiles">—</strong><span>Fichiers RDF</span></div><div class="stat"><strong id="statResources">—</strong><span>Ressources nommées</span></div><div class="stat"><strong id="statTriples">—</strong><span>Triplets (par fichier)</span></div><div class="stat"><strong id="statUnresolved">—</strong><span>Références internes non décrites</span></div></div>
+<section class="panel">
+<div class="tabs" role="tablist" aria-label="Mode de consultation"><button id="tabResources" data-tab="resources" role="tab" class="active" aria-selected="true">Ressources</button><button id="tabTriples" data-tab="triples" role="tab" aria-selected="false">Triplets RDF</button><button id="tabSource" data-tab="source" role="tab" aria-selected="false">Fichier source</button></div>
+<div id="dataView">
+<div class="filters"><label class="search"><span aria-hidden="true">⌕</span><input id="query" placeholder="Rechercher un libellé, un identifiant, une propriété…" aria-label="Rechercher dans les données"></label><select id="typeFilter" aria-label="Filtrer par type"><option value="">Tous les types</option></select><select id="propertyFilter" aria-label="Propriété affichée dans le tableau" title="Choisir la propriété à afficher"><option value="">Relations principales</option></select><button id="exportBtn" class="primary" disabled>Exporter CSV</button></div>
+<div class="results-info"><span id="resultInfo" role="status">Chargement…</span><label><input type="checkbox" id="showIds"> Afficher les IRI</label></div>
+<div id="tableArea" class="table-wrap"><div class="empty">Lecture des fichiers RDF…</div></div>
+<div class="pager"><span id="pageLabel"></span><div><button id="prev" disabled>← Précédent</button><button id="next" disabled>Suivant →</button><select id="pageSize" aria-label="Résultats par page"><option>25</option><option>50</option><option>100</option></select></div></div></div>
+<div id="sourceView" hidden><div class="source-tools"><span class="small" id="sourceInfo">Sélectionnez un fichier.</span><button id="copySource" disabled>Copier</button><a id="rawLink" target="_blank" rel="noopener" hidden>Fichier brut ↗</a></div><pre id="sourceCode" class="source-pre"></pre></div>
+</section>
+<footer><span>Explorateur indépendant · données du dépôt OFAG · lecture seule</span><span id="footerInfo">Les identifiants RDF d'origine sont conservés.</span></footer>
+</main></div>
+<div id="overlay" class="overlay" hidden><section class="drawer" role="dialog" aria-modal="true" aria-label="Détail de la ressource" tabindex="-1" id="drawer"><div class="drawer-top"><button id="backDetail" hidden>← Retour</button><strong>Détail de la ressource</strong><button id="closeDetail" aria-label="Fermer le détail">✕</button></div><div class="drawer-main" id="detail"></div></section></div><div id="toast" class="toast" role="status" hidden></div>
+<script>
+'use strict';
+const REPO='blw-ofag-ufag/eCH-0264', BRANCH='main';
+const GITHUB='https://github.com/'+REPO;
+const API='https://api.github.com/repos/'+REPO;
+const RAW='https://raw.githubusercontent.com/'+REPO;
+const RDF='http://www.w3.org/1999/02/22-rdf-syntax-ns#', RDFS='http://www.w3.org/2000/01/rdf-schema#', SKOS='http://www.w3.org/2004/02/skos/core#', SH='http://www.w3.org/ns/shacl#', SCHEMA='http://schema.org/', ECH='https://agriculture.ld.admin.ch/eCH-0264/1/';
+const labelPreds=[SCHEMA+'name','https://schema.org/name',SKOS+'prefLabel',RDFS+'label',SCHEMA+'alternateName','https://schema.org/alternateName',SKOS+'altLabel','http://purl.org/dc/terms/title',SCHEMA+'headline'];
+const ns={rdf:RDF,rdfs:RDFS,skos:SKOS,sh:SH,schema:SCHEMA,'schema.https':'https://schema.org/',owl:'http://www.w3.org/2002/07/owl#',xsd:'http://www.w3.org/2001/XMLSchema#',prov:'http://www.w3.org/ns/prov#',dcterms:'http://purl.org/dc/terms/',cube:'https://cube.link/', 'eCH-0264':ECH,term:ECH+'term/',collection:ECH+'collection/',condition:'https://agriculture.ld.admin.ch/inspections/condition/',program:'https://agriculture.ld.admin.ch/inspections/program/',passage:'https://agriculture.ld.admin.ch/inspections/passage/'};
+const $=id=>document.getElementById(id);
+const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
+const btn=(text,fn,cls='')=>{const n=el('button',cls,text);n.type='button';n.addEventListener('click',fn);return n;};
+const link=(text,url,cls='')=>{const n=el('a',cls,text);n.href=url;n.target='_blank';n.rel='noopener';return n;};
+const fmt=n=>Number(n).toLocaleString('fr-CH'), basename=p=>p.split('/').pop(), encodePath=p=>p.split('/').map(encodeURIComponent).join('/');
+const isRdf=p=>/\.(ttl|nt|n3|trig|nq)$/i.test(p);
+const fileFormat=p=>({ttl:'text/turtle',nt:'N-Triples',n3:'Notation3',trig:'TriG',nq:'N-Quads'})[p.split('.').pop().toLowerCase()];
+const textFile=p=>/\.(ttl|nt|n3|trig|nq|rdf|xml|jsonld|json|md|txt|csv|tsv|yml|yaml|py|js|ts|html|css|svg|rq|sparql|sh|toml|ini|cfg|sql|xsd|gitignore|gitattributes|properties|lock|mmd|puml|rst|ipynb)$/i.test(p)||/^(README|LICENSE|NOTICE|Makefile|Dockerfile|\.gitignore|\.gitattributes)(\.|$)/i.test(basename(p));
+const internal=t=>t.termType==='NamedNode'&&(t.value.startsWith('https://agriculture.ld.admin.ch/inspections/')||t.value.startsWith(ECH));
+const isNode=t=>t.termType==='NamedNode'||t.termType==='BlankNode';
+const key=t=>t.termType==='BlankNode'?'_:'+t.value:t.value;
+const termDisplay=t=>t.termType==='BlankNode'?'_:'+t.value:t.value;
+const termId=t=>JSON.stringify([t.termType,t.value,t.language||'',t.datatype?.value||'']);
+let files=[], fileMap=new Map(), parsed=new Map(), sourceCache=new Map(), outgoing=new Map(), incoming=new Map(), failures=[], allRecords=[], labels=new Map(), resourceIndex=new Map(), prefixList=[], expanded=new Set(['','src','src/rdf','src/rdf/data']), scope='', tab='resources', lang='fr', page=0, pageSize=25, filtered=[], scopedRecords=[], scopedResources=[], busy=false, revision=0, treeTruncated=false, generation=0, detailStack=[], sourceToken=0, focusBeforeDetail=null;
+function refreshPrefixes(){prefixList=Object.entries(ns).sort((a,b)=>b[1].length-a[1].length);}
+refreshPrefixes();
+function compact(iri){for(const [p,u] of prefixList)if(iri.startsWith(u))return p+':'+iri.slice(u.length);try{const u=new URL(iri);return decodeURIComponent(u.hash.slice(1)||u.pathname.split('/').filter(Boolean).pop()||u.hostname);}catch{return iri;}}
+function labelChoice(values){const order=[lang,'de','fr','it','en','rm',''];for(const l of [...new Set(order)]){const t=values.find(x=>(x.language||'').toLowerCase()===l||x.language?.toLowerCase().startsWith(l+'-'));if(t)return t;}return values[0];}
+function getLabel(t){if(t.termType==='Literal')return t.value;if(t.termType==='BlankNode')return 'Nœud anonyme';const v=labels.get(key(t));if(v){for(const p of labelPreds){const a=v.get(p);if(a?.length){const chosen=labelChoice(a);if(chosen)return chosen.value;}}}return compact(t.value);}
+function labelInfo(t){const v=labels.get(key(t));if(v)for(const p of labelPreds){const a=v.get(p);if(a?.length)return labelChoice(a)?.language||'';}return '';}
+function displayName(t){if(t.termType==='Literal')return t.value;return getLabel(t);}
+function pathUrl(p){return GITHUB+'/'+(fileMap.has(p)?'blob':'tree')+'/'+encodeURIComponent(BRANCH)+(p?'/'+encodePath(p):'');}
+let pinned=BRANCH;
+function rawUrl(p){return RAW+'/'+encodeURIComponent(pinned)+'/'+encodePath(p);}
+function status(msg,kind){$('statusText').textContent=msg;$('dot').className='status-dot '+(kind||'');}
+function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,2700);}
+async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copié dans le presse-papiers.');}catch{toast('Copie impossible dans ce navigateur.');}}
+async function fetchChecked(url,{json=false,timeout=30000}={}){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal});if(!r.ok){if(r.status===403&&r.headers.get('x-ratelimit-remaining')==='0')throw Error('Limite de requêtes GitHub atteinte ; réessayez plus tard.');throw Error('HTTP '+r.status);}return json?await r.json():await r.text();}finally{clearTimeout(timer);}}
+async function loadSource(path){if(sourceCache.has(path))return sourceCache.get(path);const value=await fetchChecked(rawUrl(path));sourceCache.set(path,value);return value;}
+function selectScope(path){scope=path;page=0;$('query').value='';$('typeFilter').value='';$('propertyFilter').value='';if(fileMap.has(path)&&!isRdf(path))tab='source';else if(tab==='source'&&!fileMap.has(path))tab='resources';else if(isRdf(path))tab='resources';for(let p=path;p.includes('/');){p=p.slice(0,p.lastIndexOf('/'));expanded.add(p);}renderTree();renderScope();if(innerWidth<=760)$('sidebar').classList.add('collapsed');}
+function addRecord(r){allRecords.push(r);const {q}=r;const s=key(q.subject);if(!outgoing.has(s))outgoing.set(s,[]);outgoing.get(s).push(r);if(isNode(q.object)){const o=key(q.object);if(!incoming.has(o))incoming.set(o,[]);incoming.get(o).push(r);}if(q.subject.termType==='NamedNode'){if(!resourceIndex.has(s))resourceIndex.set(s,{term:q.subject,files:new Set(),records:[]});const info=resourceIndex.get(s);info.files.add(r.file);info.records.push(r);if(q.object.termType==='Literal'&&labelPreds.includes(q.predicate.value)){if(!labels.has(s))labels.set(s,new Map());const lm=labels.get(s);if(!lm.has(q.predicate.value))lm.set(q.predicate.value,[]);const a=lm.get(q.predicate.value);if(!a.some(t=>termId(t)===termId(q.object)))a.push(q.object);}}}
+function parseFile(path,txt,index){const parser=new N3.Parser({format:fileFormat(path),baseIRI:rawUrl(path),blankNodePrefix:'file'+index+'_'});
+return new Promise((resolve,reject)=>{const records=[];parser.parse(txt,(error,q,prefixes)=>{if(error){reject(error);return;}if(q){records.push({q,file:path});return;}resolve({records,prefixes:prefixes||{}});});});}
+function rankPath(p){return p.startsWith('src/rdf/data/')?0:p.startsWith('src/rdf/')?1:2;}
+function showNotice(){const n=$('notice');n.replaceChildren();if(busy){n.hidden=false;n.className='notice';const total=files.filter(f=>isRdf(f.path)).length;const done=parsed.size+failures.length;n.append(el('strong','',total?'Indexation des fichiers RDF : '+done+' / '+total:'Lecture de l’arborescence GitHub…'));if(total){const pr=el('progress');pr.max=total;pr.value=done;n.append(pr);}return;}if(failures.length||treeTruncated){n.hidden=false;n.className='notice';n.append(el('strong','',failures.length?failures.length+' fichier(s) RDF non chargé(s)':'Arborescence partielle'));n.append(el('div','', 'Les résultats disponibles sont affichés. Certaines références peuvent rester non résolues.'));if(treeTruncated)n.append(el('div','','GitHub a tronqué la liste des fichiers.'));if(failures.length){const d=el('details'),s=el('summary','','Voir les erreurs'),ul=el('ul');for(const f of failures)ul.append(el('li','',f.path+' — '+f.error));d.append(s,ul);n.append(d);}return;}n.hidden=true;}
+async function init(){const run=++generation;busy=true;treeTruncated=false;files=[];fileMap.clear();parsed.clear();sourceCache.clear();outgoing.clear();incoming.clear();labels.clear();resourceIndex.clear();allRecords=[];failures=[];scope='';tab='resources';page=0;pinned=BRANCH;expanded=new Set(['','src','src/rdf','src/rdf/data']);$('query').value='';$('reload').disabled=true;status('Connexion à GitHub…','busy');showNotice();renderTree();renderScope();try{if(!window.N3)throw Error('La bibliothèque RDF N3.js n’a pas pu être chargée. Vérifiez la connexion Internet puis actualisez la page.');const commit=await fetchChecked(API+'/commits/'+encodeURIComponent(BRANCH),{json:true});if(run!==generation)return;if(!commit.sha)throw Error('Version du dépôt introuvable.');pinned=commit.sha;const tree=await fetchChecked(API+'/git/trees/'+encodeURIComponent(pinned)+'?recursive=1',{json:true});if(run!==generation)return;treeTruncated=Boolean(tree.truncated);if(!Array.isArray(tree.tree))throw Error('Arborescence GitHub invalide.');files=tree.tree.filter(x=>x.type==='blob').map(x=>({path:x.path,size:x.size||0})).sort((a,b)=>a.path.localeCompare(b.path));fileMap=new Map(files.map(f=>[f.path,f]));const rdfFiles=files.filter(f=>isRdf(f.path)).sort((a,b)=>rankPath(a.path)-rankPath(b.path)||a.path.localeCompare(b.path));scope=files.some(f=>f.path.startsWith('src/rdf/data/'))?'src/rdf/data':'';renderTree();renderScope();showNotice();let cursor=0;const results=new Array(rdfFiles.length);const workers=Array.from({length:Math.min(6,rdfFiles.length)},async()=>{while(cursor<rdfFiles.length){const i=cursor++,f=rdfFiles[i];try{if(f.size>20000000)throw Error('Fichier de plus de 20 Mo (non indexé par cette version).');const txt=await loadSource(f.path);const result=await parseFile(f.path,txt,i);if(run!==generation)return;results[i]=result;parsed.set(f.path,result.records);}catch(e){if(run!==generation)return;failures.push({path:f.path,error:e.message});}status((parsed.size+failures.length)+' / '+rdfFiles.length+' fichiers RDF','busy');showNotice();}});await Promise.all(workers);if(run!==generation)return;for(const res of results){if(!res)continue;for(const [p,u] of Object.entries(res.prefixes)){if(p&&!(p in ns))ns[p]=typeof u==='string'?u:u.value;}for(const r of res.records)addRecord(r);}refreshPrefixes();busy=false;revision++;status(parsed.size+' RDF chargés · '+fmt(allRecords.length)+' triplets',failures.length||treeTruncated?'warn':'ok');showNotice();renderTree();renderScope();$('footerInfo').textContent='Version du dépôt : '+pinned.slice(0,12)+' · '+new Date().toLocaleString('fr-CH');}catch(e){if(run!==generation)return;busy=false;status('Échec du chargement','warn');const n=$('notice');n.hidden=false;n.className='notice error';n.replaceChildren(el('strong','','Impossible de charger le dépôt.'),el('div','',e.message+' Utilisez Actualiser pour réessayer.'));renderTree();renderScope();}finally{if(run===generation)$('reload').disabled=false;}}
+function makeTree(){const root={path:'',name:'Dépôt complet',dirs:new Map(),files:[],count:0};const q=$('fileSearch').value.trim().toLowerCase();for(const f of files){if($('rdfOnly').checked&&!isRdf(f.path))continue;if(q&&!f.path.toLowerCase().includes(q))continue;let n=root;n.count++;const parts=f.path.split('/');for(let i=0;i<parts.length-1;i++){const name=parts[i],path=parts.slice(0,i+1).join('/');if(!n.dirs.has(name))n.dirs.set(name,{name,path,dirs:new Map(),files:[],count:0});n=n.dirs.get(name);n.count++;}n.files.push(f);}return root;}
+function renderTree(){const root=makeTree(),tree=$('tree');tree.replaceChildren();if(!files.length){tree.append(el('div','empty',busy?'Chargement du dépôt…':'Aucun fichier disponible.'));return;}const searching=Boolean($('fileSearch').value.trim());function row(item,depth,folder){const wrap=el('div','tree-item');wrap.style.paddingLeft=depth*13+'px';if(folder){const open=expanded.has(item.path)||searching;const toggle=btn(open?'▾':'▸',()=>{expanded.has(item.path)?expanded.delete(item.path):expanded.add(item.path);renderTree();},'tree-toggle');toggle.setAttribute('aria-label',(open?'Replier ':'Déplier ')+item.name);toggle.setAttribute('aria-expanded',String(open));wrap.append(toggle);}else{const pad=el('span','tree-toggle','');wrap.append(pad);}const b=btn('',()=>{if(folder)expanded.add(item.path);selectScope(item.path);},'tree-row'+(scope===item.path?' active':''));b.title=item.path||'Dépôt complet';if(scope===item.path)b.setAttribute('aria-current','true');b.append(el('span','icon',folder?'▰':isRdf(item.path)?'◇':'▫'),el('span','name',item.name||basename(item.path)));if(folder)b.append(el('span','count',String(item.count)));else if(failures.some(f=>f.path===item.path))b.append(el('span','count','!'));wrap.append(b);tree.append(wrap);}function visit(n,d){row(n,d,true);if(!expanded.has(n.path)&&!searching)return;for(const v of [...n.dirs.values()].sort((a,b)=>a.name.localeCompare(b.name)))visit(v,d+1);for(const f of n.files)row(f,d+1,false);}visit(root,0);if(!root.count)tree.append(el('div','empty','Aucun fichier trouvé.'));}
+function isInScope(path){return !scope||path===scope||path.startsWith(scope+'/');}
+function typesFor(t){return [...new Map((outgoing.get(key(t))||[]).filter(r=>r.q.predicate.value===RDF+'type'&&isNode(r.q.object)).map(r=>[key(r.q.object),r.q.object])).values()];}
+function scopeName(){return scope?basename(scope):'Tout le dépôt';}
+function renderScope(){const crumb=$('crumb');crumb.replaceChildren(btn('eCH-0264',()=>selectScope('')));let path='';for(const p of scope.split('/').filter(Boolean)){path=path?path+'/'+p:p;const selected=path;crumb.append(el('span','','/'),btn(p,()=>selectScope(selected)));}$('scopeTitle').textContent=scopeName();const matching=files.filter(f=>isInScope(f.path));const rdfFiles=matching.filter(f=>isRdf(f.path));$('scopeDesc').textContent=scope?(fileMap.has(scope)?scope:matching.length+' fichier(s) dans ce dossier'):'Tous les fichiers de la branche '+BRANCH;$('scopeLink').href=pathUrl(scope);scopedRecords=allRecords.filter(r=>isInScope(r.file));const map=new Map();for(const r of scopedRecords){if(r.q.subject.termType!=='NamedNode')continue;const k=key(r.q.subject);if(!map.has(k))map.set(k,{term:r.q.subject,files:new Set(),records:[]});const v=map.get(k);v.files.add(r.file);v.records.push(r);}scopedResources=[...map.values()];const unresolved=new Set(scopedRecords.filter(r=>isNode(r.q.object)&&internal(r.q.object)&&!outgoing.has(key(r.q.object))).map(r=>key(r.q.object)));$('statFiles').textContent=busy?'—':fmt(rdfFiles.filter(f=>parsed.has(f.path)).length);$('statResources').textContent=busy?'—':fmt(scopedResources.length);$('statTriples').textContent=busy?'—':fmt(scopedRecords.length);$('statUnresolved').textContent=busy?'—':fmt(unresolved.size);$('statUnresolved').title='IRI du domaine eCH-0264 ou des inspections sans triplet sujet dans les fichiers indexés ; cela ne signifie pas nécessairement une erreur.';if(fileMap.has(scope)&&!isRdf(scope))tab='source';$('tabResources').disabled=fileMap.has(scope)&&!isRdf(scope);$('tabTriples').disabled=$('tabResources').disabled;$('tabSource').disabled=!fileMap.has(scope);if(tab==='source'&&!fileMap.has(scope))tab='resources';updateTabs();}
+function updateTabs(){document.querySelectorAll('[data-tab]').forEach(b=>{const a=b.dataset.tab===tab;b.classList.toggle('active',a);b.setAttribute('aria-selected',String(a));});$('dataView').hidden=tab==='source';$('sourceView').hidden=tab!=='source';if(tab==='source'){renderSource();return;}$('typeFilter').hidden=tab==='triples';$('propertyFilter').hidden=tab==='triples';buildTypes();applyFilter();}
+function buildTypes(){const old=$('typeFilter').value,oldProp=$('propertyFilter').value,types=new Map();for(const v of scopedResources)for(const t of typesFor(v.term))types.set(key(t),t);$('typeFilter').replaceChildren(new Option('Tous les types',''));for(const t of [...types.values()].sort((a,b)=>getLabel(a).localeCompare(getLabel(b),lang)))$('typeFilter').append(new Option(getLabel(t),key(t)));if(types.has(old))$('typeFilter').value=old;const props=new Map();for(const r of scopedRecords)if(r.q.subject.termType==='NamedNode'&&r.q.predicate.value!==RDF+'type')props.set(r.q.predicate.value,r.q.predicate);$('propertyFilter').replaceChildren(new Option('Relations principales',''));for(const p of [...props.values()].sort((a,b)=>getLabel(a).localeCompare(getLabel(b),lang)))$('propertyFilter').append(new Option('Voir : '+getLabel(p),p.value));if(props.has(oldProp))$('propertyFilter').value=oldProp;}
+const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
+function termSearch(t){return [termDisplay(t),getLabel(t),t.language||'',t.datatype?.value||''].join(' ');}
+function matchRecord(r){return norm([termSearch(r.q.subject),termSearch(r.q.predicate),termSearch(r.q.object),r.file].join(' '));}
+function applyFilter(){const q=norm($('query').value.trim()),type=$('typeFilter').value;const words=q.split(/\s+/).filter(Boolean);const match=s=>words.every(w=>s.includes(w));if(tab==='resources'){filtered=scopedResources.filter(v=>{if(type&&!typesFor(v.term).some(t=>key(t)===type))return false;if(!words.length)return true;const related=(outgoing.get(key(v.term))||[]);return match(norm(termSearch(v.term)+' '+[...v.files].join(' ')+' '+related.map(r=>matchRecord(r)).join(' ')));}).sort((a,b)=>getLabel(a.term).localeCompare(getLabel(b.term),lang)||key(a.term).localeCompare(key(b.term)));}else{filtered=scopedRecords.filter(r=>!words.length||match(matchRecord(r)));}page=Math.min(page,Math.max(0,Math.ceil(filtered.length/pageSize)-1));renderTable();}
+function cell(row,width){const c=el('td');if(width)c.style.width=width;row.append(c);return c;}
+function resourceButton(t){const b=btn(displayName(t),()=>openDetail(t),'linkbtn main-label');b.title=termDisplay(t);return b;}
+function appendTerm(parent,t,{main=false,ids=$('showIds').checked}={}){if(isNode(t)){const b=resourceButton(t);if(!main)b.classList.remove('main-label');parent.append(b);if(ids&&termDisplay(t)!==displayName(t))parent.append(el('span','subline mono',termDisplay(t)));}else{parent.append(el('span','wrap',t.value));if(t.language)parent.append(el('span','tag',t.language));else if(t.datatype?.value&&t.datatype.value!=='http://www.w3.org/2001/XMLSchema#string')parent.append(el('span','tag',compact(t.datatype.value)));}}
+function previewRelations(v){const prop=$('propertyFilter').value;const a=v.records.filter(r=>prop?r.q.predicate.value===prop:isNode(r.q.object)&&r.q.predicate.value!==RDF+'type');const seen=new Set(),priority=p=>p===ECH+'appliesTo'?0:p===ECH+'concerns'?1:p==='http://www.w3.org/ns/prov#wasDerivedFrom'?3:2;return a.filter(r=>{const k=r.q.predicate.value+' '+termId(r.q.object);if(seen.has(k))return false;seen.add(k);return true;}).sort((x,y)=>priority(x.q.predicate.value)-priority(y.q.predicate.value));}
+function renderTable(){const area=$('tableArea');area.replaceChildren();const start=page*pageSize,end=Math.min(filtered.length,start+pageSize);$('resultInfo').textContent=busy?'Indexation en cours…':fmt(filtered.length)+(tab==='resources'?' ressource(s)':' triplet(s)')+($('query').value.trim()||$('typeFilter').value?' correspondant aux filtres':'');$('pageLabel').textContent=filtered.length?fmt(start+1)+' – '+fmt(end)+' sur '+fmt(filtered.length):'0 résultat';$('prev').disabled=page===0;$('next').disabled=end>=filtered.length;$('exportBtn').disabled=busy||!filtered.length;if(!filtered.length){const e=el('div','empty');e.append(el('strong','',busy?'Indexation en cours':'Aucun résultat'),el('span','',busy?'Les libellés seront résolus après le chargement des fichiers.':'Modifiez la recherche ou choisissez un autre dossier.'));area.append(e);return;}const t=el('table'),thead=el('thead'),tr=el('tr'),body=el('tbody');const cols=tab==='resources'?[['Ressource','38%'],['Type(s)','17%'],[$('propertyFilter').value?compact($('propertyFilter').value):'Relations principales','29%'],['Fichier(s)','16%']]:[['Sujet','27%'],['Prédicat','22%'],['Objet','33%'],['Fichier','18%']];for(const [name,width] of cols){const th=el('th','',name);th.style.width=width;tr.append(th);}thead.append(tr);t.append(thead,body);for(const item of filtered.slice(start,end)){const row=el('tr');if(tab==='resources'){const v=item,c=cell(row);appendTerm(c,v.term,{main:true});if(!$('showIds').checked){const l=labelInfo(v.term);if(l&&l!==lang)c.append(el('span','subline', 'Libellé : '+l.toUpperCase()));}const tc=cell(row);for(const typ of typesFor(v.term)){const b=btn(getLabel(typ),()=>openDetail(typ),'type');b.title=typ.value;tc.append(b);}if(!tc.childNodes.length)tc.textContent='—';const rc=cell(row);const preview=previewRelations(v);for(const r of preview.slice(0,3)){const entry=el('div','value-row');if(!$('propertyFilter').value)entry.append(el('span','subline',getLabel(r.q.predicate)));appendTerm(entry,r.q.object,{ids:false});rc.append(entry);}if(!preview.length)rc.append(el('span','muted','—'));if(preview.length>3)rc.append(btn('+'+(preview.length-3)+' valeur(s)',()=>openDetail(v.term),'linkbtn small'));rc.append(el('span','subline',fmt(v.records.length)+' triplet(s) · '+fmt((incoming.get(key(v.term))||[]).length)+' entrant(s)'));const fc=cell(row);for(const p of [...v.files].slice(0,2))fc.append(btn(basename(p),()=>selectScope(p),'linkbtn filelink'));if(v.files.size>2)fc.append(el('span','subline','+'+(v.files.size-2)+' autres'));}else{const {q,file}=item;appendTerm(cell(row),q.subject,{main:true});appendTerm(cell(row),q.predicate);appendTerm(cell(row),q.object);cell(row).append(btn(basename(file),()=>selectScope(file),'linkbtn filelink'));}body.append(row);}area.append(t);}
+async function renderSource(){const token=++sourceToken;const file=scope;$('copySource').disabled=true;$('sourceCode').textContent='';$('rawLink').hidden=true;if(!fileMap.has(file)){$('sourceInfo').textContent='Sélectionnez un fichier dans l’arborescence.';return;}$('rawLink').href=rawUrl(file);$('rawLink').hidden=false;if(!textFile(file)||fileMap.get(file).size>2000000){$('sourceInfo').textContent='Fichier non affiché ici (binaire ou plus de 2 Mo).';$('sourceCode').textContent='Utilisez le lien vers le fichier brut ou GitHub.';return;}$('sourceInfo').textContent='Chargement de '+basename(file)+'…';try{const txt=await loadSource(file);if(token!==sourceToken||scope!==file||tab!=='source')return;$('sourceCode').textContent=txt;$('sourceInfo').textContent=file+' · '+fmt(txt.split('\n').length)+' lignes';$('copySource').disabled=false;}catch(e){if(token!==sourceToken)return;$('sourceInfo').textContent='Impossible de lire le fichier : '+e.message;}}
+function describePredicate(t){return getLabel(t);}
+function openDetail(t,stack=true){if(!isNode(t))return;if($('overlay').hidden){focusBeforeDetail=document.activeElement;detailStack=[];}if(stack)detailStack.push(t);$('overlay').hidden=false;document.body.style.overflow='hidden';renderDetail(t);$('drawer').focus();}
+function closeDetail(){$('overlay').hidden=true;document.body.style.overflow='';detailStack=[];focusBeforeDetail?.focus?.();}
+function renderDetail(t){const p=$('detail');p.replaceChildren();$('backDetail').hidden=detailStack.length<2;const k=key(t),out=outgoing.get(k)||[],inc=incoming.get(k)||[];p.append(el('h2','',getLabel(t)));const ty=el('div');for(const v of typesFor(t))ty.append(btn(getLabel(v),()=>openDetail(v),'type'));if(ty.childNodes.length)p.append(ty);const iri=el('div','iri');iri.append(el('div','small',t.termType==='BlankNode'?'Identifiant local du nœud anonyme':'IRI originale'),el('div','mono',termDisplay(t)),btn('Copier',()=>copy(termDisplay(t))));if(t.termType==='NamedNode'&&/^https?:\/\//i.test(t.value)){iri.append(document.createTextNode(' '),link('Ouvrir l’IRI ↗',t.value));}p.append(iri);if(!out.length)p.append(el('div','notice','Aucune description de cette ressource dans les fichiers indexés. Elle peut être définie dans un vocabulaire externe.'));const paths=[...new Set(out.map(r=>r.file))];if(paths.length){p.append(el('h3','','Fichiers de définition'));for(const path of paths){p.append(btn(path,()=>{closeDetail();selectScope(path);},'linkbtn filelink'));}}
+const groups=new Map();for(const r of out){const pr=r.q.predicate.value;if(!groups.has(pr))groups.set(pr,{term:r.q.predicate,values:new Map()});const g=groups.get(pr);const id=termId(r.q.object);if(!g.values.has(id))g.values.set(id,{term:r.q.object,paths:new Set()});g.values.get(id).paths.add(r.file);}p.append(el('h3','','Propriétés et relations sortantes ('+out.length+')'));for(const g of groups.values()){const row=el('div','prop'),name=el('div','prop-name');name.append(btn(describePredicate(g.term),()=>openDetail(g.term),'linkbtn'));name.title=g.term.value;const vals=el('div');for(const v of g.values.values()){const item=el('div','value-row');appendTerm(item,v.term,{ids:$('showIds').checked});if(v.paths.size>1)item.append(el('div','subline',v.paths.size+' fichiers'));vals.append(item);}row.append(name,vals);p.append(row);}
+const edges=out.filter(r=>isNode(r.q.object)&&r.q.predicate.value!==RDF+'type');if(edges.length){p.append(el('h3','','Relations directes'));const diagram=el('div','relation-diagram');diagram.append(el('div','relation-center',getLabel(t)));for(const r of edges.slice(0,15)){const row=el('div','relation-line'),left=el('div','relation-pred',describePredicate(r.q.predicate)+' →'),right=el('div','relation-node');appendTerm(right,r.q.object,{ids:false});row.append(left,right);diagram.append(row);}if(edges.length>15)diagram.append(el('div','small','15 relations affichées sur '+edges.length+' ; liste complète dans les propriétés.'));p.append(diagram);}
+p.append(el('h3','','Relations entrantes ('+inc.length+')'));if(!inc.length)p.append(el('p','small','Aucune relation entrante dans les fichiers indexés.'));for(const r of inc){const row=el('div','prop'),pred=el('div','prop-name',describePredicate(r.q.predicate)+' ←'),v=el('div');appendTerm(v,r.q.subject);v.append(btn(basename(r.file),()=>{closeDetail();selectScope(r.file);},'linkbtn filelink'));row.append(pred,v);p.append(row);}}
+function exportCSV(){if(!filtered.length)return;const escape=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const rows=tab==='resources'?[['IRI','Libellé','Langue','Types (IRI)','Nombre de triplets sortants dans la sélection','Propriété / valeurs affichées','Fichiers'],...filtered.map(v=>[v.term.value,getLabel(v.term),labelInfo(v.term),typesFor(v.term).map(t=>t.value).join(' | '),v.records.length,previewRelations(v).map(r=>r.q.predicate.value+' → '+getLabel(r.q.object)+' ['+termDisplay(r.q.object)+']').join(' | '),[...v.files].join(' | ')])]:[['Sujet','Prédicat','Objet','Type objet','Langue','Datatype','Graphe','Fichier'],...filtered.map(({q,file})=>[termDisplay(q.subject),q.predicate.value,termDisplay(q.object),q.object.termType,q.object.language||'',q.object.datatype?.value||'',q.graph?.value||'',file])];const csv='\uFEFF'+rows.map(r=>r.map(escape).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=el('a');a.href=url;a.download='ech0264-'+tab+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Export CSV généré.');}
+$('fileSearch').addEventListener('input',renderTree);$('rdfOnly').addEventListener('change',renderTree);$('allFiles').addEventListener('click',()=>{$('rdfOnly').checked=false;$('fileSearch').value='';selectScope('');});let searchTimer;$('query').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{page=0;applyFilter();},160);});$('typeFilter').addEventListener('change',()=>{page=0;applyFilter();});$('propertyFilter').addEventListener('change',renderTable);$('showIds').addEventListener('change',()=>{renderTable();if(detailStack.length)renderDetail(detailStack.at(-1));});$('lang').addEventListener('change',()=>{lang=$('lang').value;page=0;buildTypes();applyFilter();if(detailStack.length)renderDetail(detailStack.at(-1));});$('pageSize').addEventListener('change',()=>{pageSize=Number($('pageSize').value);page=0;renderTable();});$('prev').addEventListener('click',()=>{if(page>0){page--;renderTable();}});$('next').addEventListener('click',()=>{if((page+1)*pageSize<filtered.length){page++;renderTable();}});$('exportBtn').addEventListener('click',exportCSV);$('reload').addEventListener('click',init);$('copySource').addEventListener('click',()=>copy($('sourceCode').textContent));$('closeDetail').addEventListener('click',closeDetail);$('backDetail').addEventListener('click',()=>{if(detailStack.length>1){detailStack.pop();renderDetail(detailStack.at(-1));}});$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeDetail();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)closeDetail();if(e.key==='Tab'&&!$('overlay').hidden){const focusables=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')].filter(n=>n.getClientRects().length);if(!focusables.length)return;const first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('drawer'))){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;page=0;updateTabs();}));$('mobileFiles').addEventListener('click',()=>$('sidebar').classList.toggle('collapsed'));
+init();
+</script>
 </body>
 </html>
