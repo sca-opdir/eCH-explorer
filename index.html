@@ -10,6 +10,30 @@
 *{box-sizing:border-box}body{margin:0;font-family:Arial,Helvetica,sans-serif;background:var(--bg);color:var(--ink);font-size:14px;line-height:1.5}button,input,select{font:inherit}button,a,input,select{touch-action:manipulation}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:var(--red-dark);text-decoration:none}a:hover{text-decoration:underline}button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ed8395;outline-offset:2px}button{border:1px solid var(--line);background:white;color:var(--ink);border-radius:4px;padding:8px 12px}button:hover:not(:disabled){border-color:var(--red);color:var(--red-dark)}.primary{background:var(--red);color:#fff;border-color:var(--red)}.primary:hover:not(:disabled){background:var(--red-dark);color:#fff}.ghost{background:transparent}.linkbtn{border:0;padding:0;background:none;color:var(--red-dark);text-align:left;overflow-wrap:anywhere}.linkbtn:hover{text-decoration:underline}.small{font-size:12px;color:var(--muted)}.muted{color:var(--muted)}.mono{font:12px/1.55 ui-monospace,SFMono-Regular,Consolas,monospace;overflow-wrap:anywhere}.wrap{overflow-wrap:anywhere;white-space:pre-wrap}.hidden,[hidden]{display:none!important}
 header{background:white;border-top:6px solid var(--red);border-bottom:1px solid var(--line);padding:18px 28px;display:flex;align-items:center;justify-content:space-between;gap:20px;position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:14px;min-width:0}.brand-mark{width:42px;height:42px;display:grid;place-items:center;background:var(--red);color:white;border-radius:4px;font-weight:bold;font-size:19px;letter-spacing:-1px;flex:none}.brand h1{font-size:23px;line-height:1.2;margin:0;letter-spacing:-.45px}.brand p{margin:3px 0 0;font-size:12px;color:var(--muted)}.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.header-actions a{font-size:13px}.branch{font-family:monospace;background:#f1f2f3;padding:3px 7px;border-radius:3px}.layout{display:grid;grid-template-columns:300px minmax(0,1fr);min-height:calc(100vh - 91px)}aside{background:#fff;border-right:1px solid var(--line);min-width:0;display:flex;flex-direction:column;position:sticky;top:91px;height:calc(100vh - 91px);overflow:auto}.aside-head{padding:23px 18px 13px;position:sticky;top:0;background:#fff;z-index:2}.aside-head h2{font-size:16px;margin:0 0 12px}.search{display:flex;gap:8px;align-items:center;border:1px solid #c7ccd2;background:#fff;border-radius:4px;padding:0 11px}.search:focus-within{border-color:var(--red);box-shadow:0 0 0 2px #D5282618}.search input{border:0;outline:0!important;background:transparent;width:100%;min-width:0;padding:10px 0}.search span{color:#7d8187;font-size:17px}.switches{display:flex;align-items:center;gap:10px;margin:12px 0 0;flex-wrap:wrap;font-size:12px;color:var(--muted)}input[type=checkbox]{accent-color:var(--red)}.tree{padding:0 10px 20px;overflow:auto;flex:1}.tree-row{display:flex;align-items:center;width:100%;text-align:left;border:none;background:none;border-radius:4px;gap:6px;padding:7px 6px;line-height:1.3;min-height:32px}.tree-row:hover{background:#f3f4f5;color:var(--ink)!important}.tree-row.active{background:var(--red-soft);box-shadow:inset 3px 0 var(--red);color:var(--red-dark);font-weight:bold}.tree-row .name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex:1}.tree-row .count{font-size:11px;color:#777}.tree-row .icon{width:15px;flex:none;text-align:center;color:#787e85;font-size:12px}.tree-row.active .icon{color:var(--red)}.tree-item{display:flex;align-items:center}.tree-toggle{border:none;background:none;padding:5px 3px;width:19px;min-width:19px;color:#737980;font-size:11px}.tree-toggle:hover{background:#f1f2f3}.tree-item .tree-row{min-width:0}.status-side{border-top:1px solid var(--line);padding:13px 18px;font-size:12px;color:var(--muted)}.status-dot{display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;background:#8b929a}.status-dot.ok{background:#26824c}.status-dot.warn{background:#b06d10}.status-dot.busy{background:var(--red);animation:pulse 1.3s infinite}@keyframes pulse{50%{opacity:.3}}main{padding:28px 32px 40px;min-width:0;max-width:1900px;width:100%}.crumb{font-size:12px;color:var(--muted);display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-bottom:12px}.crumb button{font-size:12px;border:0;background:none;padding:0;color:var(--red-dark)}.heading{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;margin-bottom:22px}.heading h2{font-size:30px;line-height:1.15;letter-spacing:-.65px;margin:0 0 6px}.heading p{margin:0;color:var(--muted);font-size:13px}.heading a{white-space:nowrap;font-size:13px}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:24px}.stat{background:#fff;border:1px solid var(--line);border-radius:5px;padding:16px 18px;min-width:0;box-shadow:var(--shadow)}.stat strong{display:block;font-size:27px;letter-spacing:-.5px;line-height:1.2;font-weight:700;font-variant-numeric:tabular-nums}.stat span{font-size:12px;color:var(--muted);display:block;margin-top:6px}.stat:first-child{border-top:3px solid var(--red);padding-top:14px}.panel{background:#fff;border:1px solid var(--line);border-radius:5px;box-shadow:var(--shadow);overflow:hidden}.tabs{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:0 16px;gap:20px;overflow:auto}.tabs button{padding:15px 3px 13px;font-weight:bold;border:0;border-bottom:3px solid transparent;border-radius:0;white-space:nowrap;font-size:14px}.tabs button.active{border-bottom-color:var(--red);color:var(--red-dark)}.filters{padding:16px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.filters .search{flex:1;min-width:190px}.filters select{max-width:260px}.filters select,header select{border:1px solid #c7ccd2;border-radius:4px;background:white;padding:9px 28px 9px 10px;color:var(--ink)}.results-info{padding:0 16px 12px;display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}.results-info label{white-space:nowrap}.table-wrap{overflow:auto;max-width:100%}table{border-collapse:collapse;width:100%;text-align:left;table-layout:fixed}th{background:#f1f2f3;font-size:12px;font-weight:bold;color:#525961;letter-spacing:.15px;padding:12px 15px;text-align:left;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}td{padding:14px 15px;border-bottom:1px solid #edf0f2;vertical-align:top;overflow-wrap:anywhere}tbody tr:hover{background:#fbf9f9}td .main-label{font-weight:bold;font-size:14px;color:var(--red-dark);line-height:1.5}.subline{display:block;font-size:11px;margin-top:3px;color:var(--muted);overflow-wrap:anywhere}.type{display:inline-block;padding:4px 8px;background:#f0f1f3;border:1px solid #e5e7e9;border-radius:3px;color:#444c56;font-size:11px;margin:0 4px 4px 0;max-width:100%;overflow-wrap:anywhere}.number{font-variant-numeric:tabular-nums}.pager{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.pager div{display:flex;align-items:center;gap:8px}.empty{text-align:center;padding:50px 20px;color:var(--muted)}.empty strong{display:block;color:var(--ink);font-size:17px;margin-bottom:5px}.source-tools{display:flex;align-items:center;gap:8px;padding:12px 16px;flex-wrap:wrap}.source-tools .small{flex:1}.source-pre{padding:18px;margin:0;overflow:auto;max-height:650px;background:#f7f8f9;border-top:1px solid var(--line);font:12px/1.7 ui-monospace,Consolas,monospace;tab-size:4;white-space:pre}.notice{padding:12px 16px;border-left:4px solid #c48827;background:#fff8e9;margin-bottom:16px;color:#61471c;font-size:13px;overflow-wrap:anywhere}.notice.error{border-color:var(--red);background:var(--red-soft);color:var(--red-dark)}.notice progress{display:block;width:100%;height:8px;margin-top:8px;accent-color:var(--red)}.notice details{margin-top:5px}.notice ul{max-height:180px;overflow:auto;padding-left:20px}.notice:empty{display:none}.overlay{position:fixed;inset:0;background:#161b2280;z-index:20;display:flex;justify-content:flex-end}.drawer{width:min(640px,100%);height:100%;background:#fff;overflow:auto;box-shadow:-10px 0 40px #0003;padding:0 0 20px}.drawer-top{position:sticky;top:0;z-index:2;background:#fff;display:flex;align-items:center;justify-content:space-between;padding:15px 22px;border-top:5px solid var(--red);border-bottom:1px solid var(--line)}.drawer-main{padding:22px}.drawer-main h2{font-size:24px;line-height:1.3;letter-spacing:-.3px;margin:8px 0;overflow-wrap:anywhere}.drawer-main h3{font-size:16px;margin:24px 0 8px;border-bottom:1px solid var(--line);padding-bottom:8px}.drawer-main .iri{padding:10px 12px;background:#f4f5f6;border-radius:4px;overflow-wrap:anywhere;margin:12px 0}.drawer-main .iri .mono{margin:5px 0}.prop{display:grid;grid-template-columns:minmax(95px,34%) minmax(0,1fr);gap:12px;padding:11px 0;border-bottom:1px solid #eef0f2}.prop-name{font-weight:bold;overflow-wrap:anywhere;font-size:13px}.value-row{margin-bottom:6px;overflow-wrap:anywhere}.value-row:last-child{margin:0}.tag{font:10px ui-monospace,monospace;border:1px solid #dde0e3;color:#747b83;border-radius:3px;margin-left:5px;padding:2px 4px;white-space:nowrap}.filelink{display:block;font-size:12px;margin:2px 0;overflow-wrap:anywhere}.relation-diagram{display:flex;flex-direction:column;align-items:stretch;gap:8px;background:#f7f8f9;padding:14px;border:1px solid var(--line);border-radius:5px}.relation-center{background:var(--red);color:white;padding:10px 12px;border-radius:4px;text-align:center;font-weight:bold;overflow-wrap:anywhere}.relation-line{display:grid;grid-template-columns:minmax(80px,43%) minmax(0,1fr);gap:10px;align-items:center}.relation-pred{font-size:11px;text-align:right;color:var(--muted);overflow-wrap:anywhere}.relation-node{padding:7px;background:white;border:1px solid var(--line);border-radius:4px;overflow-wrap:anywhere}.toast{position:fixed;bottom:20px;right:20px;padding:12px 18px;border-radius:5px;background:#24282d;color:white;z-index:50;box-shadow:var(--shadow)}footer{color:var(--muted);font-size:12px;margin-top:19px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}#mobileFiles{display:none}
 @media(max-width:1050px){.layout{grid-template-columns:250px minmax(0,1fr)}main{padding:24px 20px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}header{padding:15px 20px}.brand h1{font-size:20px}td,th{padding:11px 10px}}@media(max-width:760px){header{position:static;flex-wrap:wrap;padding:12px 15px;gap:12px}.header-actions{justify-content:flex-start}.brand-mark{width:36px;height:36px}.layout{display:block}aside{position:static;height:auto;max-height:45vh;border-right:none;border-bottom:1px solid var(--line)}aside.collapsed{display:none}#mobileFiles{display:inline-block}main{padding:18px 12px}.heading{align-items:flex-start;flex-direction:column}.heading h2{font-size:25px}.stat{padding:12px}.stat strong{font-size:22px}.filters{padding:12px}.filters select{max-width:100%;flex:1}.table-wrap table{min-width:650px}.tabs{padding:0 12px;gap:16px}.drawer-main{padding:17px}.prop{grid-template-columns:1fr;gap:4px}}
+
+.passage-context{margin:20px 0 26px}
+.passage-context>h3{margin-top:0}
+.passage-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.passage-metric{border:1px solid var(--line);border-top:3px solid var(--red);border-radius:4px;background:var(--bg);padding:10px 9px;min-width:0}
+.passage-metric strong{display:block;font-size:23px;color:var(--red-dark);line-height:1.3}
+.passage-metric span{display:block;font-weight:bold;line-height:1.3}
+.passage-group{border:1px solid var(--line);border-radius:4px;margin-bottom:9px;overflow:hidden}
+.passage-group>summary{display:flex;align-items:center;gap:8px;background:#f5f5f4;padding:11px 13px;font-weight:bold;cursor:pointer;list-style:none}
+.passage-group>summary::-webkit-details-marker{display:none}
+.passage-group>summary::before{content:'▸';color:var(--red-dark);font-size:11px}
+.passage-group[open]>summary::before{content:'▾'}
+.passage-count{margin-left:auto;background:white;border:1px solid var(--line);border-radius:12px;padding:1px 8px;min-width:27px;text-align:center;font-size:12px}
+.passage-group-content{padding:0 13px}
+.passage-group-content>p{margin:10px 0}
+.passage-item{border-top:1px solid var(--line);padding:12px 0;overflow-wrap:anywhere}
+.passage-item>.main-label{font-weight:bold;font-size:14px}
+.passage-files{display:flex;flex-wrap:wrap;gap:2px 10px;margin:3px 0}
+.passage-via{margin-top:5px}
+.passage-via>summary{cursor:pointer}
+.passage-edge{padding:5px 0 5px 9px;border-left:2px solid var(--line);margin-top:5px}
+.passage-edge>.mono{display:block;color:var(--muted);font-size:11px}
+@media(max-width:430px){.passage-metric strong{font-size:19px}.passage-metric span{font-size:10px}}
+
 </style>
 </head>
 <body>
@@ -102,7 +126,146 @@ async function renderSource(){const token=++sourceToken;const file=scope;$('copy
 function describePredicate(t){return getLabel(t);}
 function openDetail(t,stack=true){if(!isNode(t))return;if($('overlay').hidden){focusBeforeDetail=document.activeElement;detailStack=[];}if(stack)detailStack.push(t);$('overlay').hidden=false;document.body.style.overflow='hidden';renderDetail(t);$('drawer').focus();}
 function closeDetail(){$('overlay').hidden=true;document.body.style.overflow='';detailStack=[];focusBeforeDetail?.focus?.();}
-function renderDetail(t){const p=$('detail');p.replaceChildren();$('backDetail').hidden=detailStack.length<2;const k=key(t),out=outgoing.get(k)||[],inc=incoming.get(k)||[];p.append(el('h2','',getLabel(t)));const ty=el('div');for(const v of typesFor(t))ty.append(btn(getLabel(v),()=>openDetail(v),'type'));if(ty.childNodes.length)p.append(ty);const iri=el('div','iri');iri.append(el('div','small',t.termType==='BlankNode'?'Identifiant local du nœud anonyme':'IRI originale'),el('div','mono',termDisplay(t)),btn('Copier',()=>copy(termDisplay(t))));if(t.termType==='NamedNode'&&/^https?:\/\//i.test(t.value)){iri.append(document.createTextNode(' '),link('Ouvrir l’IRI ↗',t.value));}p.append(iri);if(!out.length)p.append(el('div','notice','Aucune description de cette ressource dans les fichiers indexés. Elle peut être définie dans un vocabulaire externe.'));const paths=[...new Set(out.map(r=>r.file))];if(paths.length){p.append(el('h3','','Fichiers de définition'));for(const path of paths){p.append(btn(path,()=>{closeDetail();selectScope(path);},'linkbtn filelink'));}}
+const PASSAGE_ROOT='https://agriculture.ld.admin.ch/inspections/passage/';
+const PROV_FROM='http://www.w3.org/ns/prov#wasDerivedFrom';
+const PART_OF=new Set([SCHEMA+'isPartOf','https://schema.org/isPartOf','http://purl.org/dc/terms/isPartOf']);
+const PUBLISHER_PROVIDER=new Set([SCHEMA+'publisher',SCHEMA+'provider','https://schema.org/publisher','https://schema.org/provider']);
+function hasClass(t,cls){return typesFor(t).some(type=>type.value===ECH+cls);}
+function isPassage(t){return t.termType==='NamedNode'&&(t.value.startsWith(PASSAGE_ROOT)||hasClass(t,'Passage'));}
+function passageContext(t){
+    // Follow only domain-specific relations, not arbitrary recursive connections.
+    const conditions=new Map(),points=new Map(),programs=new Map(),checklists=new Map(),organizations=new Map(),themes=new Map();
+    function add(map,term,via,predicate,file){
+        if(!isNode(term))return;
+        const id=key(term);
+        if(!map.has(id))map.set(id,{term,via:new Map(),files:new Set()});
+        const item=map.get(id);
+        const edge=key(via)+' '+predicate;
+        if(!item.via.has(edge))item.via.set(edge,{term:via,predicate});
+        item.files.add(file);
+    }
+    for(const r of incoming.get(key(t))||[]){
+        const s=r.q.subject;
+        if(r.q.predicate.value===PROV_FROM&&(hasClass(s,'Condition')||s.value.startsWith('https://agriculture.ld.admin.ch/inspections/condition/')))
+            add(conditions,s,t,r.q.predicate.value,r.file);
+    }
+    for(const {term:c} of conditions.values()){
+        for(const r of incoming.get(key(c))||[]){
+            if(r.q.predicate.value===ECH+'checks')
+                add(points,r.q.subject,c,r.q.predicate.value,r.file);
+        }
+        for(const r of outgoing.get(key(c))||[]){
+            if(r.q.predicate.value===ECH+'appliesTo')add(programs,r.q.object,c,r.q.predicate.value,r.file);
+            if(r.q.predicate.value===ECH+'concerns')add(themes,r.q.object,c,r.q.predicate.value,r.file);
+        }
+    }
+    for(const {term:point} of points.values()){
+        for(const r of outgoing.get(key(point))||[]){
+            if(PART_OF.has(r.q.predicate.value)&&(hasClass(r.q.object,'Checklist')||r.q.object.value.startsWith('https://agriculture.ld.admin.ch/inspections/checklist/')))
+                add(checklists,r.q.object,point,r.q.predicate.value,r.file);
+            if(PUBLISHER_PROVIDER.has(r.q.predicate.value))add(organizations,r.q.object,point,r.q.predicate.value,r.file);
+        }
+    }
+    // Include parent checklists in the hierarchy, but do not follow unrelated
+    // inspection points or the other conditions of the same program.
+    const pending=[...checklists.values()].map(v=>v.term);
+    const visited=new Set();
+    for(let i=0;i<pending.length;i++){
+        const c=pending[i];if(visited.has(key(c)))continue;
+        visited.add(key(c));
+        for(const r of outgoing.get(key(c))||[]){
+            if(PART_OF.has(r.q.predicate.value)&&(hasClass(r.q.object,'Checklist')||r.q.object.value.startsWith('https://agriculture.ld.admin.ch/inspections/checklist/'))){
+                const newEntry=!checklists.has(key(r.q.object));
+                add(checklists,r.q.object,c,r.q.predicate.value,r.file);
+                if(newEntry)pending.push(r.q.object);
+            }
+            if(PUBLISHER_PROVIDER.has(r.q.predicate.value))add(organizations,r.q.object,c,r.q.predicate.value,r.file);
+        }
+    }
+    for(const {term:program} of programs.values()){
+        for(const r of outgoing.get(key(program))||[])
+            if(PUBLISHER_PROVIDER.has(r.q.predicate.value))add(organizations,r.q.object,program,r.q.predicate.value,r.file);
+    }
+    return {conditions,points,programs,checklists,organizations,themes};
+}
+function pointIdentifiers(t){
+    const codes=new Set();
+    for(const r of outgoing.get(key(t))||[]){
+        if(![SCHEMA+'identifier','https://schema.org/identifier'].includes(r.q.predicate.value))continue;
+        const o=r.q.object;
+        if(o.termType==='Literal')codes.add(o.value);
+        else if(isNode(o)){
+            const a=outgoing.get(key(o))||[];
+            const names=a.filter(r=>[SCHEMA+'name','https://schema.org/name'].includes(r.q.predicate.value)&&r.q.object.termType==='Literal').map(r=>r.q.object);
+            const values=a.filter(r=>[SCHEMA+'value','https://schema.org/value'].includes(r.q.predicate.value)&&r.q.object.termType==='Literal').map(r=>r.q.object);
+            const chosen=labelChoice(names.length?names:values);
+            if(chosen)codes.add(chosen.value);
+        }
+    }
+    return [...codes];
+}
+function renderPassageContext(parent,t){
+    const context=passageContext(t);
+    const box=el('section','passage-context');
+    box.append(el('h3','','Éléments liés à ce passage'));
+    box.append(el('p','small','Liens recherchés dans tous les fichiers RDF chargés, indépendamment du dossier sélectionné. Les relations indirectes sont obtenues en suivant les prédicats indiqués.'));
+    if(failures.length||treeTruncated)box.append(el('div','notice','Indexation incomplète : certains liens peuvent manquer.'));
+    const metrics=el('div','passage-metrics');
+    for(const [n,text] of [[context.conditions.size,'Conditions'],[context.points.size,'Points de contrôle'],[context.programs.size,'Programmes']]){
+        const m=el('div','passage-metric');m.append(el('strong','number',fmt(n)),el('span','small',text));metrics.append(m);
+    }
+    box.append(metrics);
+    const groups=[
+        ['Conditions','conditions','Relation directe : condition → prov:wasDerivedFrom → passage.',true],
+        ['Points de contrôle','points','Relation indirecte : point de contrôle → eCH-0264:checks → condition → passage.',true],
+        ['Programmes','programs','Relation indirecte : condition → eCH-0264:appliesTo → programme.',true],
+        ['Listes et rubriques de contrôle','checklists','Listes auxquelles appartiennent les points de contrôle, ainsi que leurs listes parentes (isPartOf).',false],
+        ['Organisations','organizations','Organisations désignées comme éditrices ou fournisseurs des points, listes ou programmes (publisher / provider).',false],
+        ['Autres objets concernés','themes','Ressources indiquées par eCH-0264:concerns dans les conditions.',false]
+    ];
+    const clean=(map)=>[...map.values()].sort((a,b)=>getLabel(a.term).localeCompare(getLabel(b.term),lang)||key(a.term).localeCompare(key(b.term)));
+    for(const [title,id,description,opened] of groups){
+        const map=context[id];
+        const d=el('details','passage-group');d.dataset.group=id;
+        if(opened)d.setAttribute('open','');
+        const s=el('summary');s.append(el('span','',title),el('span','passage-count',fmt(map.size)));d.append(s);
+        const content=el('div','passage-group-content');content.append(el('p','small',description));
+        if(!map.size)content.append(el('p','small','Aucun élément identifié.'));
+        for(const v of clean(map)){
+            const item=el('article','passage-item');
+            appendTerm(item,v.term,{main:true,ids:$('showIds').checked});
+            if(id==='points'){
+                const codes=pointIdentifiers(v.term);
+                if(codes.length)item.append(el('span','subline','Identifiants : '+codes.slice(0,4).join(' · ')+(codes.length>4?' · +'+(codes.length-4)+' autres':'')));
+            }
+            const definitions=[...new Set((outgoing.get(key(v.term))||[]).map(r=>r.file))];
+            const paths=definitions.length?definitions:[...v.files];
+            if(paths.length){
+                const fileLine=el('div','passage-files');
+                for(const p of paths)fileLine.append(btn(basename(p),()=>{closeDetail();selectScope(p);},'linkbtn filelink'));
+                item.append(fileLine);
+            }
+            if(id!=='conditions'&&v.via.size){
+                const via=el('details','passage-via');
+                via.append(el('summary','small','Relations justificatives ('+fmt(v.via.size)+')'));
+                for(const edge of v.via.values()){
+                    const row=el('div','passage-edge');
+                    const incomingEdge=id==='points';
+                    // A point checks a condition; every other secondary group is an object of the relation.
+                    row.append(el('span','mono',compact(edge.predicate)+(incomingEdge?' →':' ←')));
+                    appendTerm(row,edge.term,{ids:false});
+                    via.append(row);
+                }
+                item.append(via);
+            }
+            content.append(item);
+        }
+        d.append(content);box.append(d);
+    }
+    parent.append(box);
+}
+
+function renderDetail(t){const p=$('detail');p.replaceChildren();$('backDetail').hidden=detailStack.length<2;const k=key(t),out=outgoing.get(k)||[],inc=incoming.get(k)||[];p.append(el('h2','',getLabel(t)));const ty=el('div');for(const v of typesFor(t))ty.append(btn(getLabel(v),()=>openDetail(v),'type'));if(ty.childNodes.length)p.append(ty);const iri=el('div','iri');iri.append(el('div','small',t.termType==='BlankNode'?'Identifiant local du nœud anonyme':'IRI originale'),el('div','mono',termDisplay(t)),btn('Copier',()=>copy(termDisplay(t))));if(t.termType==='NamedNode'&&/^https?:\/\//i.test(t.value)){iri.append(document.createTextNode(' '),link('Ouvrir l’IRI ↗',t.value));}p.append(iri);if(!out.length)p.append(el('div','notice',isPassage(t)?'Le texte de ce passage ne figure pas dans les fichiers indexés. Les références au passage restent consultables ci-dessous.':'Aucune description de cette ressource dans les fichiers indexés. Elle peut être définie dans un vocabulaire externe.'));if(isPassage(t))renderPassageContext(p,t);const paths=[...new Set(out.map(r=>r.file))];if(paths.length){p.append(el('h3','','Fichiers de définition'));for(const path of paths){p.append(btn(path,()=>{closeDetail();selectScope(path);},'linkbtn filelink'));}}
 const groups=new Map();for(const r of out){const pr=r.q.predicate.value;if(!groups.has(pr))groups.set(pr,{term:r.q.predicate,values:new Map()});const g=groups.get(pr);const id=termId(r.q.object);if(!g.values.has(id))g.values.set(id,{term:r.q.object,paths:new Set()});g.values.get(id).paths.add(r.file);}p.append(el('h3','','Propriétés et relations sortantes ('+out.length+')'));for(const g of groups.values()){const row=el('div','prop'),name=el('div','prop-name');name.append(btn(describePredicate(g.term),()=>openDetail(g.term),'linkbtn'));name.title=g.term.value;const vals=el('div');for(const v of g.values.values()){const item=el('div','value-row');appendTerm(item,v.term,{ids:$('showIds').checked});if(v.paths.size>1)item.append(el('div','subline',v.paths.size+' fichiers'));vals.append(item);}row.append(name,vals);p.append(row);}
 const edges=out.filter(r=>isNode(r.q.object)&&r.q.predicate.value!==RDF+'type');if(edges.length){p.append(el('h3','','Relations directes'));const diagram=el('div','relation-diagram');diagram.append(el('div','relation-center',getLabel(t)));for(const r of edges.slice(0,15)){const row=el('div','relation-line'),left=el('div','relation-pred',describePredicate(r.q.predicate)+' →'),right=el('div','relation-node');appendTerm(right,r.q.object,{ids:false});row.append(left,right);diagram.append(row);}if(edges.length>15)diagram.append(el('div','small','15 relations affichées sur '+edges.length+' ; liste complète dans les propriétés.'));p.append(diagram);}
 p.append(el('h3','','Relations entrantes ('+inc.length+')'));if(!inc.length)p.append(el('p','small','Aucune relation entrante dans les fichiers indexés.'));for(const r of inc){const row=el('div','prop'),pred=el('div','prop-name',describePredicate(r.q.predicate)+' ←'),v=el('div');appendTerm(v,r.q.subject);v.append(btn(basename(r.file),()=>{closeDetail();selectScope(r.file);},'linkbtn filelink'));row.append(pred,v);p.append(row);}}
