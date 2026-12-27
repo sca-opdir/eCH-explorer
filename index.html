@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Explorateur eCH-0264</title>
+<title>Explorateur RDF</title>
 <script src="https://cdn.jsdelivr.net/npm/n3@1.26.0/browser/n3.min.js"></script>
 <style>
 :root{--red:#D52826;--red-dark:#AA201E;--red-soft:#fff1f0;--ink:#262626;--muted:#626262;--line:#dfdfdd;--bg:#F3F3F2;--white:#fff;--shadow:0 5px 20px #1c222b0d}
@@ -34,20 +34,33 @@ header{background:white;border-top:6px solid var(--red);border-bottom:1px solid 
 .passage-edge>.mono{display:block;color:var(--muted);font-size:11px}
 @media(max-width:430px){.passage-metric strong{font-size:19px}.passage-metric span{font-size:10px}}
 
+
+.repo-picker{padding-bottom:16px;margin-bottom:17px;border-bottom:1px solid var(--line)}
+.repo-picker h2{margin:0 0 10px}
+.repo-picker label{display:block;margin-bottom:4px;font-weight:bold}
+.repo-picker select,.repo-picker input{display:block;width:100%;min-width:0;border:1px solid #c7ccd2;border-radius:4px;background:white;color:var(--ink);padding:9px 10px}
+.repo-picker select{padding-right:20px}
+.repo-picker p{margin:6px 0 11px}
+.repo-input-row{display:flex;gap:6px;align-items:stretch}
+.repo-input-row input{flex:1}
+.repo-input-row button{padding:8px 10px;flex:none}
+.repo-error{color:var(--red-dark);font-size:12px}
+#repoListStatus{line-height:1.35}
+@media(max-width:760px){aside{max-height:65vh}.aside-head{position:static}.repo-picker{padding-bottom:12px;margin-bottom:12px}}
 </style>
 </head>
 <body>
 <header>
-<div class="brand"><div class="brand-mark" aria-hidden="true">eCH</div><div><h1>Explorateur eCH-0264</h1><p>Norme d'échange de données de contrôle agricole</p></div></div>
-<div class="header-actions"><button id="mobileFiles">Fichiers</button><a href="https://github.com/blw-ofag-ufag/eCH-0264" target="_blank" rel="noopener">Dépôt GitHub ↗</a><span class="branch" title="Branche du dépôt">main</span><label class="small" for="lang">Libellés</label><select id="lang"><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option><option value="en">EN</option><option value="rm">RM</option></select><button id="reload" title="Recharger le dépôt">↻ Actualiser</button></div>
+<div class="brand"><div class="brand-mark" aria-hidden="true">RDF</div><div><h1>Explorateur RDF</h1><p id="activeRepo">blw-ofag-ufag/eCH-0264</p></div></div>
+<div class="header-actions"><button id="mobileFiles">Fichiers</button><a id="repoGitHub" href="https://github.com/blw-ofag-ufag/eCH-0264" target="_blank" rel="noopener">Dépôt GitHub ↗</a><span id="branchBadge" class="branch" title="Branche du dépôt">…</span><label class="small" for="lang">Libellés</label><select id="lang"><option value="fr">FR</option><option value="de">DE</option><option value="it">IT</option><option value="en">EN</option><option value="rm">RM</option></select><button id="reload" title="Recharger le dépôt">↻ Actualiser</button></div>
 </header>
 <div class="layout">
-<aside id="sidebar"><div class="aside-head"><h2>Fichiers du dépôt</h2><label class="search"><span aria-hidden="true">⌕</span><input id="fileSearch" placeholder="Rechercher un fichier…" aria-label="Rechercher un fichier"></label><div class="switches"><label><input type="checkbox" id="rdfOnly" checked> RDF uniquement</label><button id="allFiles" class="linkbtn">Tout le dépôt</button></div></div><nav id="tree" class="tree" aria-label="Arborescence"><div class="empty">Chargement du dépôt…</div></nav><div class="status-side"><span id="dot" class="status-dot busy"></span><span id="statusText" role="status">Connexion à GitHub…</span></div></aside>
+<aside id="sidebar"><div class="aside-head"><section class="repo-picker" aria-label="Choix du dépôt"><h2>Dépôt GitHub</h2><label class="small" for="repoSelect">Dépôts publics de l’OFAG</label><select id="repoSelect" aria-label="Sélectionner un dépôt"></select><p id="repoListStatus" class="small">Chargement de la liste…</p><form id="repoForm"><label class="small" for="repoInput">Ou saisir un nom / une URL</label><div class="repo-input-row"><input id="repoInput" type="text" placeholder="eCH-0265" spellcheck="false" autocomplete="off" aria-label="Nom ou URL du dépôt"><button class="primary" type="submit">Ouvrir</button></div></form><p id="repoError" class="repo-error" role="alert" hidden></p></section><h2>Fichiers du dépôt</h2><label class="search"><span aria-hidden="true">⌕</span><input id="fileSearch" placeholder="Rechercher un fichier…" aria-label="Rechercher un fichier"></label><div class="switches"><label><input type="checkbox" id="rdfOnly" checked> RDF uniquement</label><button id="allFiles" class="linkbtn">Tout le dépôt</button></div></div><nav id="tree" class="tree" aria-label="Arborescence"><div class="empty">Chargement du dépôt…</div></nav><div class="status-side"><span id="dot" class="status-dot busy"></span><span id="statusText" role="status">Connexion à GitHub…</span></div></aside>
 <main>
 <div id="notice" class="notice" hidden></div>
-<div id="crumb" class="crumb">Dépôt eCH-0264</div>
+<div id="crumb" class="crumb">Dépôt GitHub</div>
 <div class="heading"><div><h2 id="scopeTitle">Exploration du dépôt</h2><p id="scopeDesc">Chargement des données depuis GitHub</p></div><a id="scopeLink" href="https://github.com/blw-ofag-ufag/eCH-0264" target="_blank" rel="noopener">Ouvrir sur GitHub ↗</a></div>
-<div class="stats" id="stats"><div class="stat"><strong id="statFiles">—</strong><span>Fichiers RDF</span></div><div class="stat"><strong id="statResources">—</strong><span>Ressources nommées</span></div><div class="stat"><strong id="statTriples">—</strong><span>Triplets (par fichier)</span></div><div class="stat"><strong id="statUnresolved">—</strong><span>Références internes non décrites</span></div></div>
+<div class="stats" id="stats"><div class="stat"><strong id="statFiles">—</strong><span>Fichiers RDF</span></div><div class="stat"><strong id="statResources">—</strong><span>Ressources nommées</span></div><div class="stat"><strong id="statTriples">—</strong><span>Triplets (par fichier)</span></div><div class="stat"><strong id="statUnresolved">—</strong><span>IRI référencées non décrites</span></div></div>
 <section class="panel">
 <div class="tabs" role="tablist" aria-label="Mode de consultation"><button id="tabResources" data-tab="resources" role="tab" class="active" aria-selected="true">Ressources</button><button id="tabTriples" data-tab="triples" role="tab" aria-selected="false">Triplets RDF</button><button id="tabSource" data-tab="source" role="tab" aria-selected="false">Fichier source</button></div>
 <div id="dataView">
@@ -57,18 +70,114 @@ header{background:white;border-top:6px solid var(--red);border-bottom:1px solid 
 <div class="pager"><span id="pageLabel"></span><div><button id="prev" disabled>← Précédent</button><button id="next" disabled>Suivant →</button><select id="pageSize" aria-label="Résultats par page"><option>25</option><option>50</option><option>100</option></select></div></div></div>
 <div id="sourceView" hidden><div class="source-tools"><span class="small" id="sourceInfo">Sélectionnez un fichier.</span><button id="copySource" disabled>Copier</button><a id="rawLink" target="_blank" rel="noopener" hidden>Fichier brut ↗</a></div><pre id="sourceCode" class="source-pre"></pre></div>
 </section>
-<footer><span>Explorateur indépendant · données du dépôt OFAG · lecture seule</span><span id="footerInfo">Les identifiants RDF d'origine sont conservés.</span></footer>
+<footer><span id="footerCredit">Explorateur indépendant · lecture seule</span><span id="footerInfo">Les identifiants RDF d'origine sont conservés.</span></footer>
 </main></div>
 <div id="overlay" class="overlay" hidden><section class="drawer" role="dialog" aria-modal="true" aria-label="Détail de la ressource" tabindex="-1" id="drawer"><div class="drawer-top"><button id="backDetail" hidden>← Retour</button><strong>Détail de la ressource</strong><button id="closeDetail" aria-label="Fermer le détail">✕</button></div><div class="drawer-main" id="detail"></div></section></div><div id="toast" class="toast" role="status" hidden></div>
 <script>
 'use strict';
-const REPO='blw-ofag-ufag/eCH-0264', BRANCH='main';
-const GITHUB='https://github.com/'+REPO;
-const API='https://api.github.com/repos/'+REPO;
-const RAW='https://raw.githubusercontent.com/'+REPO;
+const DEFAULT_ORG='blw-ofag-ufag', DEFAULT_REPO=DEFAULT_ORG+'/eCH-0264';
+let REPO=DEFAULT_REPO, BRANCH='main', GITHUB='https://github.com/'+REPO, API='https://api.github.com/repos/'+REPO, RAW='https://raw.githubusercontent.com/'+REPO;
+const fallbackRepos=['eCH-0261','eCH-0262','eCH-0263','eCH-0264','eCH-0265','eCH-0266','eCH-0267','eCH-0309','ontology','crops','metadata','semantic-web-template'];
+let knownRepos=new Map(fallbackRepos.map(name=>[DEFAULT_ORG+'/'+name,{full_name:DEFAULT_ORG+'/'+name,name}]));
+function normalizeRepo(value){
+    value=String(value||'').trim();
+    if(!value)throw Error('Indiquez le nom ou l’URL d’un dépôt GitHub public.');
+    if(/^https?:\/\//i.test(value)){
+        let url;
+        try{url=new URL(value);}catch{throw Error('URL GitHub invalide.');}
+        if(url.hostname.toLowerCase()!=='github.com'||url.username||url.password||url.port)
+            throw Error('Seules les URL de dépôts sur github.com sont acceptées.');
+        const parts=url.pathname.split('/').filter(Boolean);
+        if(parts.length!==2)throw Error('Indiquez l’URL du dépôt, pas celle d’un fichier ou d’une branche.');
+        value=parts.join('/');
+    }
+    value=value.replace(/\/+$/,'').replace(/\.git$/i,'');
+    if(!value.includes('/'))value=DEFAULT_ORG+'/'+value;
+    if(!/^[A-Za-z0-9][A-Za-z0-9-]*\/[A-Za-z0-9_.-]+$/.test(value)||['.','..'].includes(value.split('/')[1]))
+        throw Error('Format attendu : eCH-0265 ou organisation/nom-du-depot.');
+    const known=[...knownRepos.keys()].find(k=>k.toLowerCase()===value.toLowerCase());
+    return known||value;
+}
+function rememberRepo(){
+    try{const url=new URL(window.location.href);url.searchParams.set('repo',REPO);window.history.replaceState(null,'',url.href);}catch{}
+}
+function setRepoIdentity(repo,branch=''){
+    REPO=repo;BRANCH=branch;
+    GITHUB='https://github.com/'+REPO;
+    API='https://api.github.com/repos/'+REPO;
+    RAW='https://raw.githubusercontent.com/'+REPO;
+    $('activeRepo').textContent=REPO;
+    $('repoGitHub').href=GITHUB;
+    $('branchBadge').textContent=BRANCH||'…';
+    $('branchBadge').title=BRANCH?'Branche par défaut : '+BRANCH:'Recherche de la branche par défaut';
+    document.title='Explorateur RDF — '+repo.split('/')[1];
+    $('footerCredit').textContent='Explorateur indépendant · '+REPO+' · lecture seule';
+    $('repoInput').value=REPO.startsWith(DEFAULT_ORG+'/')?REPO.split('/')[1]:REPO;
+    renderRepositories();
+}
+function renderRepositories(){
+    const select=$('repoSelect');
+    select.replaceChildren();
+    const groups=[
+        ['Normes eCH',r=>r.full_name.startsWith(DEFAULT_ORG+'/')&&/^ech-\d+$/i.test(r.name)],
+        ['Autres dépôts de l’OFAG',r=>r.full_name.startsWith(DEFAULT_ORG+'/')&&!/^ech-\d+$/i.test(r.name)],
+        ['Autres dépôts',r=>!r.full_name.startsWith(DEFAULT_ORG+'/')]
+    ];
+    const repos=[...knownRepos.values()];
+    if(!repos.some(r=>r.full_name===REPO))repos.push({full_name:REPO,name:REPO.split('/')[1]});
+    for(const [title,filter] of groups){
+        const items=repos.filter(filter).sort((a,b)=>a.name.localeCompare(b.name,'fr',{numeric:true,sensitivity:'base'}));
+        if(!items.length)continue;
+        const group=el('optgroup');group.label=title;
+        for(const item of items){
+            const o=el('option','',title==='Autres dépôts'?item.full_name:item.name);o.value=item.full_name;
+            if(item.full_name===REPO)o.selected=true;
+            group.append(o);
+        }
+        select.append(group);
+    }
+    select.value=REPO;
+}
+async function discoverRepositories(){
+    $('repoListStatus').textContent='Recherche des dépôts publics de l’OFAG…';
+    try{
+        const all=[];
+        for(let page=1;page<=20;page++){
+            const response=await fetchChecked('https://api.github.com/orgs/'+DEFAULT_ORG+'/repos?per_page=100&type=public&sort=full_name&page='+page,{json:true});
+            if(!Array.isArray(response))throw Error('Liste de dépôts invalide.');
+            all.push(...response.filter(r=>!r.private&&r.full_name&&r.name));
+            if(response.length<100)break;
+            if(page===20)throw Error('La liste des dépôts est trop volumineuse.');
+        }
+        const custom=[...knownRepos.values()].filter(r=>!r.full_name.startsWith(DEFAULT_ORG+'/'));
+        knownRepos=new Map([...all,...custom].map(r=>[r.full_name,r]));
+        if(!knownRepos.has(REPO))knownRepos.set(REPO,{full_name:REPO,name:REPO.split('/')[1]});
+        renderRepositories();
+        $('repoListStatus').textContent=all.length+' dépôts publics de l’OFAG';
+    }catch(e){
+        $('repoListStatus').textContent='Liste de secours · la saisie manuelle reste disponible.';
+        $('repoListStatus').title=e.message;
+    }
+}
+function chooseRepository(value){
+    try{
+        const repo=normalizeRepo(value);
+        $('repoError').hidden=true;
+        if(repo===REPO&&files.length&&!busy)return;
+        if(!knownRepos.has(repo))knownRepos.set(repo,{full_name:repo,name:repo.split('/')[1]});
+        setRepoIdentity(repo);
+        rememberRepo();
+        return init();
+    }catch(error){
+        $('repoError').textContent=error.message;
+        $('repoError').hidden=false;
+    }
+}
+
 const RDF='http://www.w3.org/1999/02/22-rdf-syntax-ns#', RDFS='http://www.w3.org/2000/01/rdf-schema#', SKOS='http://www.w3.org/2004/02/skos/core#', SH='http://www.w3.org/ns/shacl#', SCHEMA='http://schema.org/', ECH='https://agriculture.ld.admin.ch/eCH-0264/1/';
 const labelPreds=[SCHEMA+'name','https://schema.org/name',SKOS+'prefLabel',RDFS+'label',SCHEMA+'alternateName','https://schema.org/alternateName',SKOS+'altLabel','http://purl.org/dc/terms/title',SCHEMA+'headline'];
-const ns={rdf:RDF,rdfs:RDFS,skos:SKOS,sh:SH,schema:SCHEMA,'schema.https':'https://schema.org/',owl:'http://www.w3.org/2002/07/owl#',xsd:'http://www.w3.org/2001/XMLSchema#',prov:'http://www.w3.org/ns/prov#',dcterms:'http://purl.org/dc/terms/',cube:'https://cube.link/', 'eCH-0264':ECH,term:ECH+'term/',collection:ECH+'collection/',condition:'https://agriculture.ld.admin.ch/inspections/condition/',program:'https://agriculture.ld.admin.ch/inspections/program/',passage:'https://agriculture.ld.admin.ch/inspections/passage/'};
+const baseNamespaces={rdf:RDF,rdfs:RDFS,skos:SKOS,sh:SH,schema:SCHEMA,'schema.https':'https://schema.org/',owl:'http://www.w3.org/2002/07/owl#',xsd:'http://www.w3.org/2001/XMLSchema#',prov:'http://www.w3.org/ns/prov#',dcterms:'http://purl.org/dc/terms/',cube:'https://cube.link/'};
+let ns=Object.assign(Object.create(null),baseNamespaces);
 const $=id=>document.getElementById(id);
 const el=(tag,cls,txt)=>{const n=document.createElement(tag);if(cls)n.className=cls;if(txt!==undefined)n.textContent=txt;return n;};
 const btn=(text,fn,cls='')=>{const n=el('button',cls,text);n.type='button';n.addEventListener('click',fn);return n;};
@@ -77,7 +186,7 @@ const fmt=n=>Number(n).toLocaleString('fr-CH'), basename=p=>p.split('/').pop(), 
 const isRdf=p=>/\.(ttl|nt|n3|trig|nq)$/i.test(p);
 const fileFormat=p=>({ttl:'text/turtle',nt:'N-Triples',n3:'Notation3',trig:'TriG',nq:'N-Quads'})[p.split('.').pop().toLowerCase()];
 const textFile=p=>/\.(ttl|nt|n3|trig|nq|rdf|xml|jsonld|json|md|txt|csv|tsv|yml|yaml|py|js|ts|html|css|svg|rq|sparql|sh|toml|ini|cfg|sql|xsd|gitignore|gitattributes|properties|lock|mmd|puml|rst|ipynb)$/i.test(p)||/^(README|LICENSE|NOTICE|Makefile|Dockerfile|\.gitignore|\.gitattributes)(\.|$)/i.test(basename(p));
-const internal=t=>t.termType==='NamedNode'&&(t.value.startsWith('https://agriculture.ld.admin.ch/inspections/')||t.value.startsWith(ECH));
+const internal=t=>t.termType==='NamedNode';
 const isNode=t=>t.termType==='NamedNode'||t.termType==='BlankNode';
 const key=t=>t.termType==='BlankNode'?'_:'+t.value:t.value;
 const termDisplay=t=>t.termType==='BlankNode'?'_:'+t.value:t.value;
@@ -90,27 +199,115 @@ function labelChoice(values){const order=[lang,'de','fr','it','en','rm',''];for(
 function getLabel(t){if(t.termType==='Literal')return t.value;if(t.termType==='BlankNode')return 'Nœud anonyme';const v=labels.get(key(t));if(v){for(const p of labelPreds){const a=v.get(p);if(a?.length){const chosen=labelChoice(a);if(chosen)return chosen.value;}}}return compact(t.value);}
 function labelInfo(t){const v=labels.get(key(t));if(v)for(const p of labelPreds){const a=v.get(p);if(a?.length)return labelChoice(a)?.language||'';}return '';}
 function displayName(t){if(t.termType==='Literal')return t.value;return getLabel(t);}
-function pathUrl(p){return GITHUB+'/'+(fileMap.has(p)?'blob':'tree')+'/'+encodeURIComponent(BRANCH)+(p?'/'+encodePath(p):'');}
-let pinned=BRANCH;
+function pathUrl(p){if(!BRANCH)return GITHUB;return GITHUB+'/'+(fileMap.has(p)?'blob':'tree')+'/'+encodeURIComponent(pinned||BRANCH)+(p?'/'+encodePath(p):'');}
+let pinned='';
 function rawUrl(p){return RAW+'/'+encodeURIComponent(pinned)+'/'+encodePath(p);}
 function status(msg,kind){$('statusText').textContent=msg;$('dot').className='status-dot '+(kind||'');}
 function toast(msg){$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(toast.timer);toast.timer=setTimeout(()=>$('toast').hidden=true,2700);}
 async function copy(text){try{await navigator.clipboard.writeText(text);toast('Copié dans le presse-papiers.');}catch{toast('Copie impossible dans ce navigateur.');}}
 async function fetchChecked(url,{json=false,timeout=30000}={}){const c=new AbortController(),timer=setTimeout(()=>c.abort(),timeout);try{const r=await fetch(url,{signal:c.signal});if(!r.ok){if(r.status===403&&r.headers.get('x-ratelimit-remaining')==='0')throw Error('Limite de requêtes GitHub atteinte ; réessayez plus tard.');throw Error('HTTP '+r.status);}return json?await r.json():await r.text();}finally{clearTimeout(timer);}}
-async function loadSource(path){if(sourceCache.has(path))return sourceCache.get(path);const value=await fetchChecked(rawUrl(path));sourceCache.set(path,value);return value;}
+async function loadSource(path){const run=generation,cache=sourceCache,url=rawUrl(path);if(cache.has(path))return cache.get(path);const value=await fetchChecked(url);if(run===generation)cache.set(path,value);return value;}
 function selectScope(path){scope=path;page=0;$('query').value='';$('typeFilter').value='';$('propertyFilter').value='';if(fileMap.has(path)&&!isRdf(path))tab='source';else if(tab==='source'&&!fileMap.has(path))tab='resources';else if(isRdf(path))tab='resources';for(let p=path;p.includes('/');){p=p.slice(0,p.lastIndexOf('/'));expanded.add(p);}renderTree();renderScope();if(innerWidth<=760)$('sidebar').classList.add('collapsed');}
 function addRecord(r){allRecords.push(r);const {q}=r;const s=key(q.subject);if(!outgoing.has(s))outgoing.set(s,[]);outgoing.get(s).push(r);if(isNode(q.object)){const o=key(q.object);if(!incoming.has(o))incoming.set(o,[]);incoming.get(o).push(r);}if(q.subject.termType==='NamedNode'){if(!resourceIndex.has(s))resourceIndex.set(s,{term:q.subject,files:new Set(),records:[]});const info=resourceIndex.get(s);info.files.add(r.file);info.records.push(r);if(q.object.termType==='Literal'&&labelPreds.includes(q.predicate.value)){if(!labels.has(s))labels.set(s,new Map());const lm=labels.get(s);if(!lm.has(q.predicate.value))lm.set(q.predicate.value,[]);const a=lm.get(q.predicate.value);if(!a.some(t=>termId(t)===termId(q.object)))a.push(q.object);}}}
 function parseFile(path,txt,index){const parser=new N3.Parser({format:fileFormat(path),baseIRI:rawUrl(path),blankNodePrefix:'file'+index+'_'});
 return new Promise((resolve,reject)=>{const records=[];parser.parse(txt,(error,q,prefixes)=>{if(error){reject(error);return;}if(q){records.push({q,file:path});return;}resolve({records,prefixes:prefixes||{}});});});}
 function rankPath(p){return p.startsWith('src/rdf/data/')?0:p.startsWith('src/rdf/')?1:2;}
 function showNotice(){const n=$('notice');n.replaceChildren();if(busy){n.hidden=false;n.className='notice';const total=files.filter(f=>isRdf(f.path)).length;const done=parsed.size+failures.length;n.append(el('strong','',total?'Indexation des fichiers RDF : '+done+' / '+total:'Lecture de l’arborescence GitHub…'));if(total){const pr=el('progress');pr.max=total;pr.value=done;n.append(pr);}return;}if(failures.length||treeTruncated){n.hidden=false;n.className='notice';n.append(el('strong','',failures.length?failures.length+' fichier(s) RDF non chargé(s)':'Arborescence partielle'));n.append(el('div','', 'Les résultats disponibles sont affichés. Certaines références peuvent rester non résolues.'));if(treeTruncated)n.append(el('div','','GitHub a tronqué la liste des fichiers.'));if(failures.length){const d=el('details'),s=el('summary','','Voir les erreurs'),ul=el('ul');for(const f of failures)ul.append(el('li','',f.path+' — '+f.error));d.append(s,ul);n.append(d);}return;}n.hidden=true;}
-async function init(){const run=++generation;busy=true;treeTruncated=false;files=[];fileMap.clear();parsed.clear();sourceCache.clear();outgoing.clear();incoming.clear();labels.clear();resourceIndex.clear();allRecords=[];failures=[];scope='';tab='resources';page=0;pinned=BRANCH;expanded=new Set(['','src','src/rdf','src/rdf/data']);$('query').value='';$('reload').disabled=true;status('Connexion à GitHub…','busy');showNotice();renderTree();renderScope();try{if(!window.N3)throw Error('La bibliothèque RDF N3.js n’a pas pu être chargée. Vérifiez la connexion Internet puis actualisez la page.');const commit=await fetchChecked(API+'/commits/'+encodeURIComponent(BRANCH),{json:true});if(run!==generation)return;if(!commit.sha)throw Error('Version du dépôt introuvable.');pinned=commit.sha;const tree=await fetchChecked(API+'/git/trees/'+encodeURIComponent(pinned)+'?recursive=1',{json:true});if(run!==generation)return;treeTruncated=Boolean(tree.truncated);if(!Array.isArray(tree.tree))throw Error('Arborescence GitHub invalide.');files=tree.tree.filter(x=>x.type==='blob').map(x=>({path:x.path,size:x.size||0})).sort((a,b)=>a.path.localeCompare(b.path));fileMap=new Map(files.map(f=>[f.path,f]));const rdfFiles=files.filter(f=>isRdf(f.path)).sort((a,b)=>rankPath(a.path)-rankPath(b.path)||a.path.localeCompare(b.path));scope=files.some(f=>f.path.startsWith('src/rdf/data/'))?'src/rdf/data':'';renderTree();renderScope();showNotice();let cursor=0;const results=new Array(rdfFiles.length);const workers=Array.from({length:Math.min(6,rdfFiles.length)},async()=>{while(cursor<rdfFiles.length){const i=cursor++,f=rdfFiles[i];try{if(f.size>20000000)throw Error('Fichier de plus de 20 Mo (non indexé par cette version).');const txt=await loadSource(f.path);const result=await parseFile(f.path,txt,i);if(run!==generation)return;results[i]=result;parsed.set(f.path,result.records);}catch(e){if(run!==generation)return;failures.push({path:f.path,error:e.message});}status((parsed.size+failures.length)+' / '+rdfFiles.length+' fichiers RDF','busy');showNotice();}});await Promise.all(workers);if(run!==generation)return;for(const res of results){if(!res)continue;for(const [p,u] of Object.entries(res.prefixes)){if(p&&!(p in ns))ns[p]=typeof u==='string'?u:u.value;}for(const r of res.records)addRecord(r);}refreshPrefixes();busy=false;revision++;status(parsed.size+' RDF chargés · '+fmt(allRecords.length)+' triplets',failures.length||treeTruncated?'warn':'ok');showNotice();renderTree();renderScope();$('footerInfo').textContent='Version du dépôt : '+pinned.slice(0,12)+' · '+new Date().toLocaleString('fr-CH');}catch(e){if(run!==generation)return;busy=false;status('Échec du chargement','warn');const n=$('notice');n.hidden=false;n.className='notice error';n.replaceChildren(el('strong','','Impossible de charger le dépôt.'),el('div','',e.message+' Utilisez Actualiser pour réessayer.'));renderTree();renderScope();}finally{if(run===generation)$('reload').disabled=false;}}
+async function init(){
+    const run=++generation;
+    const repo=REPO;
+    const api='https://api.github.com/repos/'+repo;
+    // Cancel visibility of the old drawer and discard all prior dataset indexes.
+    if(!$('overlay').hidden)closeDetail();
+    ++sourceToken;clearTimeout(searchTimer);
+    ns=Object.assign(Object.create(null),baseNamespaces);refreshPrefixes();
+    busy=true;treeTruncated=false;files=[];fileMap=new Map();parsed=new Map();sourceCache=new Map();
+    outgoing=new Map();incoming=new Map();labels=new Map();resourceIndex=new Map();
+    allRecords=[];failures=[];scope='';tab='resources';page=0;filtered=[];
+    pinned='';expanded=new Set(['','src','src/rdf','src/rdf/data','src/rdf/ontology']);
+    $('query').value='';$('fileSearch').value='';$('typeFilter').value='';$('propertyFilter').value='';
+    $('rdfOnly').checked=true;$('reload').disabled=true;$('repoError').hidden=true;
+    $('footerInfo').textContent='Chargement de '+repo+'…';
+    status('Connexion à GitHub…','busy');showNotice();renderTree();renderScope();
+    try{
+        if(!window.N3)throw Error('La bibliothèque RDF N3.js n’a pas pu être chargée. Vérifiez la connexion Internet puis actualisez la page.');
+        const meta=await fetchChecked(api,{json:true});
+        if(run!==generation)return;
+        if(meta.private)throw Error('Ce dépôt est privé. Seuls les dépôts publics sont pris en charge.');
+        if(!meta.default_branch)throw Error('Branche par défaut introuvable.');
+        const canonical=normalizeRepo(meta.full_name||repo);
+        if(!knownRepos.has(canonical))knownRepos.set(canonical,{full_name:canonical,name:canonical.split('/')[1]});
+        setRepoIdentity(canonical,meta.default_branch);
+        rememberRepo();
+        const commit=await fetchChecked(API+'/commits/'+encodeURIComponent(BRANCH),{json:true});
+        if(run!==generation)return;
+        if(!commit.sha)throw Error('Version du dépôt introuvable.');
+        pinned=commit.sha;
+        const tree=await fetchChecked(API+'/git/trees/'+encodeURIComponent(pinned)+'?recursive=1',{json:true});
+        if(run!==generation)return;
+        treeTruncated=Boolean(tree.truncated);
+        if(!Array.isArray(tree.tree))throw Error('Arborescence GitHub invalide.');
+        files=tree.tree.filter(x=>x.type==='blob').map(x=>({path:x.path,size:x.size||0})).sort((a,b)=>a.path.localeCompare(b.path));
+        fileMap=new Map(files.map(f=>[f.path,f]));
+        const rdfFiles=files.filter(f=>isRdf(f.path)).sort((a,b)=>rankPath(a.path)-rankPath(b.path)||a.path.localeCompare(b.path));
+        scope=files.some(f=>f.path.startsWith('src/rdf/data/'))?'src/rdf/data':files.some(f=>f.path.startsWith('src/rdf/'))?'src/rdf':'';
+        if(!rdfFiles.length)$('rdfOnly').checked=false;
+        renderTree();renderScope();showNotice();
+        let cursor=0;const results=new Array(rdfFiles.length);
+        const workers=Array.from({length:Math.min(6,rdfFiles.length)},async()=>{
+            while(cursor<rdfFiles.length&&run===generation){
+                const i=cursor++,f=rdfFiles[i];
+                try{
+                    if(f.size>20000000)throw Error('Fichier de plus de 20 Mo (non indexé par cette version).');
+                    const txt=await loadSource(f.path);
+                    if(run!==generation)return;
+                    const result=await parseFile(f.path,txt,i);
+                    if(run!==generation)return;
+                    results[i]=result;parsed.set(f.path,result.records);
+                }catch(e){
+                    if(run!==generation)return;
+                    failures.push({path:f.path,error:e.message});
+                }
+                status((parsed.size+failures.length)+' / '+rdfFiles.length+' fichiers RDF','busy');showNotice();
+            }
+        });
+        await Promise.all(workers);
+        if(run!==generation)return;
+        for(const res of results){
+            if(!res)continue;
+            for(const [p,u] of Object.entries(res.prefixes)){
+                if(!p)continue;
+                const uri=typeof u==='string'?u:u?.value;if(!uri)continue;
+                if(ns[p]===uri)continue;
+                let alias=p,n=2;
+                while(ns[alias]&&ns[alias]!==uri)alias=p+'_'+n++;
+                ns[alias]=uri;
+            }
+            for(const r of res.records)addRecord(r);
+        }
+        refreshPrefixes();busy=false;revision++;
+        status(parsed.size+' RDF chargés · '+fmt(allRecords.length)+' triplets',failures.length||treeTruncated?'warn':'ok');
+        showNotice();renderTree();renderScope();
+        if(!rdfFiles.length&&!treeTruncated&&!failures.length){
+            const n=$('notice');n.hidden=false;n.className='notice';
+            n.replaceChildren(el('strong','','Aucun fichier RDF compatible détecté.'),el('div','','Le dépôt reste consultable dans l’arborescence. Formats RDF indexés : Turtle, N-Triples, N3, TriG et N-Quads.'));
+        }
+        $('footerInfo').textContent='Version du dépôt : '+pinned.slice(0,12)+' · '+new Date().toLocaleString('fr-CH');
+    }catch(e){
+        if(run!==generation)return;
+        busy=false;status('Échec du chargement','warn');
+        const n=$('notice');n.hidden=false;n.className='notice error';
+        n.replaceChildren(el('strong','','Impossible de charger le dépôt.'),el('div','',e.message+' Vérifiez son nom et son accès public, puis utilisez Actualiser ou choisissez un autre dépôt.'));
+        $('footerInfo').textContent='Dépôt non chargé';
+        renderTree();renderScope();
+    }finally{if(run===generation)$('reload').disabled=false;}
+}
 function makeTree(){const root={path:'',name:'Dépôt complet',dirs:new Map(),files:[],count:0};const q=$('fileSearch').value.trim().toLowerCase();for(const f of files){if($('rdfOnly').checked&&!isRdf(f.path))continue;if(q&&!f.path.toLowerCase().includes(q))continue;let n=root;n.count++;const parts=f.path.split('/');for(let i=0;i<parts.length-1;i++){const name=parts[i],path=parts.slice(0,i+1).join('/');if(!n.dirs.has(name))n.dirs.set(name,{name,path,dirs:new Map(),files:[],count:0});n=n.dirs.get(name);n.count++;}n.files.push(f);}return root;}
 function renderTree(){const root=makeTree(),tree=$('tree');tree.replaceChildren();if(!files.length){tree.append(el('div','empty',busy?'Chargement du dépôt…':'Aucun fichier disponible.'));return;}const searching=Boolean($('fileSearch').value.trim());function row(item,depth,folder){const wrap=el('div','tree-item');wrap.style.paddingLeft=depth*13+'px';if(folder){const open=expanded.has(item.path)||searching;const toggle=btn(open?'▾':'▸',()=>{expanded.has(item.path)?expanded.delete(item.path):expanded.add(item.path);renderTree();},'tree-toggle');toggle.setAttribute('aria-label',(open?'Replier ':'Déplier ')+item.name);toggle.setAttribute('aria-expanded',String(open));wrap.append(toggle);}else{const pad=el('span','tree-toggle','');wrap.append(pad);}const b=btn('',()=>{if(folder)expanded.add(item.path);selectScope(item.path);},'tree-row'+(scope===item.path?' active':''));b.title=item.path||'Dépôt complet';if(scope===item.path)b.setAttribute('aria-current','true');b.append(el('span','icon',folder?'▰':isRdf(item.path)?'◇':'▫'),el('span','name',item.name||basename(item.path)));if(folder)b.append(el('span','count',String(item.count)));else if(failures.some(f=>f.path===item.path))b.append(el('span','count','!'));wrap.append(b);tree.append(wrap);}function visit(n,d){row(n,d,true);if(!expanded.has(n.path)&&!searching)return;for(const v of [...n.dirs.values()].sort((a,b)=>a.name.localeCompare(b.name)))visit(v,d+1);for(const f of n.files)row(f,d+1,false);}visit(root,0);if(!root.count)tree.append(el('div','empty','Aucun fichier trouvé.'));}
 function isInScope(path){return !scope||path===scope||path.startsWith(scope+'/');}
 function typesFor(t){return [...new Map((outgoing.get(key(t))||[]).filter(r=>r.q.predicate.value===RDF+'type'&&isNode(r.q.object)).map(r=>[key(r.q.object),r.q.object])).values()];}
 function scopeName(){return scope?basename(scope):'Tout le dépôt';}
-function renderScope(){const crumb=$('crumb');crumb.replaceChildren(btn('eCH-0264',()=>selectScope('')));let path='';for(const p of scope.split('/').filter(Boolean)){path=path?path+'/'+p:p;const selected=path;crumb.append(el('span','','/'),btn(p,()=>selectScope(selected)));}$('scopeTitle').textContent=scopeName();const matching=files.filter(f=>isInScope(f.path));const rdfFiles=matching.filter(f=>isRdf(f.path));$('scopeDesc').textContent=scope?(fileMap.has(scope)?scope:matching.length+' fichier(s) dans ce dossier'):'Tous les fichiers de la branche '+BRANCH;$('scopeLink').href=pathUrl(scope);scopedRecords=allRecords.filter(r=>isInScope(r.file));const map=new Map();for(const r of scopedRecords){if(r.q.subject.termType!=='NamedNode')continue;const k=key(r.q.subject);if(!map.has(k))map.set(k,{term:r.q.subject,files:new Set(),records:[]});const v=map.get(k);v.files.add(r.file);v.records.push(r);}scopedResources=[...map.values()];const unresolved=new Set(scopedRecords.filter(r=>isNode(r.q.object)&&internal(r.q.object)&&!outgoing.has(key(r.q.object))).map(r=>key(r.q.object)));$('statFiles').textContent=busy?'—':fmt(rdfFiles.filter(f=>parsed.has(f.path)).length);$('statResources').textContent=busy?'—':fmt(scopedResources.length);$('statTriples').textContent=busy?'—':fmt(scopedRecords.length);$('statUnresolved').textContent=busy?'—':fmt(unresolved.size);$('statUnresolved').title='IRI du domaine eCH-0264 ou des inspections sans triplet sujet dans les fichiers indexés ; cela ne signifie pas nécessairement une erreur.';if(fileMap.has(scope)&&!isRdf(scope))tab='source';$('tabResources').disabled=fileMap.has(scope)&&!isRdf(scope);$('tabTriples').disabled=$('tabResources').disabled;$('tabSource').disabled=!fileMap.has(scope);if(tab==='source'&&!fileMap.has(scope))tab='resources';updateTabs();}
+function renderScope(){const crumb=$('crumb');crumb.replaceChildren(btn(REPO.split('/')[1],()=>selectScope('')));let path='';for(const p of scope.split('/').filter(Boolean)){path=path?path+'/'+p:p;const selected=path;crumb.append(el('span','','/'),btn(p,()=>selectScope(selected)));}$('scopeTitle').textContent=scopeName();const matching=files.filter(f=>isInScope(f.path));const rdfFiles=matching.filter(f=>isRdf(f.path));$('scopeDesc').textContent=scope?(fileMap.has(scope)?scope:matching.length+' fichier(s) dans ce dossier'):BRANCH?'Tous les fichiers de la branche '+BRANCH:'Chargement de '+REPO;$('scopeLink').href=pathUrl(scope);scopedRecords=allRecords.filter(r=>isInScope(r.file));const map=new Map();for(const r of scopedRecords){if(r.q.subject.termType!=='NamedNode')continue;const k=key(r.q.subject);if(!map.has(k))map.set(k,{term:r.q.subject,files:new Set(),records:[]});const v=map.get(k);v.files.add(r.file);v.records.push(r);}scopedResources=[...map.values()];const unresolved=new Set(scopedRecords.filter(r=>isNode(r.q.object)&&internal(r.q.object)&&!outgoing.has(key(r.q.object))).map(r=>key(r.q.object)));$('statFiles').textContent=busy?'—':fmt(rdfFiles.filter(f=>parsed.has(f.path)).length);$('statResources').textContent=busy?'—':fmt(scopedResources.length);$('statTriples').textContent=busy?'—':fmt(scopedRecords.length);$('statUnresolved').textContent=busy?'—':fmt(unresolved.size);$('statUnresolved').title='IRI utilisées comme objets sans description en tant que sujet dans le dépôt indexé ; elles peuvent correspondre à des ressources ou vocabulaires externes. Cela ne signifie pas nécessairement une erreur.';if(fileMap.has(scope)&&!isRdf(scope))tab='source';$('tabResources').disabled=fileMap.has(scope)&&!isRdf(scope);$('tabTriples').disabled=$('tabResources').disabled;$('tabSource').disabled=!fileMap.has(scope);if(tab==='source'&&!fileMap.has(scope))tab='resources';updateTabs();}
 function updateTabs(){document.querySelectorAll('[data-tab]').forEach(b=>{const a=b.dataset.tab===tab;b.classList.toggle('active',a);b.setAttribute('aria-selected',String(a));});$('dataView').hidden=tab==='source';$('sourceView').hidden=tab!=='source';if(tab==='source'){renderSource();return;}$('typeFilter').hidden=tab==='triples';$('propertyFilter').hidden=tab==='triples';buildTypes();applyFilter();}
 function buildTypes(){const old=$('typeFilter').value,oldProp=$('propertyFilter').value,types=new Map();for(const v of scopedResources)for(const t of typesFor(v.term))types.set(key(t),t);$('typeFilter').replaceChildren(new Option('Tous les types',''));for(const t of [...types.values()].sort((a,b)=>getLabel(a).localeCompare(getLabel(b),lang)))$('typeFilter').append(new Option(getLabel(t),key(t)));if(types.has(old))$('typeFilter').value=old;const props=new Map();for(const r of scopedRecords)if(r.q.subject.termType==='NamedNode'&&r.q.predicate.value!==RDF+'type')props.set(r.q.predicate.value,r.q.predicate);$('propertyFilter').replaceChildren(new Option('Relations principales',''));for(const p of [...props.values()].sort((a,b)=>getLabel(a).localeCompare(getLabel(b),lang)))$('propertyFilter').append(new Option('Voir : '+getLabel(p),p.value));if(props.has(oldProp))$('propertyFilter').value=oldProp;}
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLocaleLowerCase();
@@ -269,9 +466,12 @@ function renderDetail(t){const p=$('detail');p.replaceChildren();$('backDetail')
 const groups=new Map();for(const r of out){const pr=r.q.predicate.value;if(!groups.has(pr))groups.set(pr,{term:r.q.predicate,values:new Map()});const g=groups.get(pr);const id=termId(r.q.object);if(!g.values.has(id))g.values.set(id,{term:r.q.object,paths:new Set()});g.values.get(id).paths.add(r.file);}p.append(el('h3','','Propriétés et relations sortantes ('+out.length+')'));for(const g of groups.values()){const row=el('div','prop'),name=el('div','prop-name');name.append(btn(describePredicate(g.term),()=>openDetail(g.term),'linkbtn'));name.title=g.term.value;const vals=el('div');for(const v of g.values.values()){const item=el('div','value-row');appendTerm(item,v.term,{ids:$('showIds').checked});if(v.paths.size>1)item.append(el('div','subline',v.paths.size+' fichiers'));vals.append(item);}row.append(name,vals);p.append(row);}
 const edges=out.filter(r=>isNode(r.q.object)&&r.q.predicate.value!==RDF+'type');if(edges.length){p.append(el('h3','','Relations directes'));const diagram=el('div','relation-diagram');diagram.append(el('div','relation-center',getLabel(t)));for(const r of edges.slice(0,15)){const row=el('div','relation-line'),left=el('div','relation-pred',describePredicate(r.q.predicate)+' →'),right=el('div','relation-node');appendTerm(right,r.q.object,{ids:false});row.append(left,right);diagram.append(row);}if(edges.length>15)diagram.append(el('div','small','15 relations affichées sur '+edges.length+' ; liste complète dans les propriétés.'));p.append(diagram);}
 p.append(el('h3','','Relations entrantes ('+inc.length+')'));if(!inc.length)p.append(el('p','small','Aucune relation entrante dans les fichiers indexés.'));for(const r of inc){const row=el('div','prop'),pred=el('div','prop-name',describePredicate(r.q.predicate)+' ←'),v=el('div');appendTerm(v,r.q.subject);v.append(btn(basename(r.file),()=>{closeDetail();selectScope(r.file);},'linkbtn filelink'));row.append(pred,v);p.append(row);}}
-function exportCSV(){if(!filtered.length)return;const escape=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const rows=tab==='resources'?[['IRI','Libellé','Langue','Types (IRI)','Nombre de triplets sortants dans la sélection','Propriété / valeurs affichées','Fichiers'],...filtered.map(v=>[v.term.value,getLabel(v.term),labelInfo(v.term),typesFor(v.term).map(t=>t.value).join(' | '),v.records.length,previewRelations(v).map(r=>r.q.predicate.value+' → '+getLabel(r.q.object)+' ['+termDisplay(r.q.object)+']').join(' | '),[...v.files].join(' | ')])]:[['Sujet','Prédicat','Objet','Type objet','Langue','Datatype','Graphe','Fichier'],...filtered.map(({q,file})=>[termDisplay(q.subject),q.predicate.value,termDisplay(q.object),q.object.termType,q.object.language||'',q.object.datatype?.value||'',q.graph?.value||'',file])];const csv='\uFEFF'+rows.map(r=>r.map(escape).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=el('a');a.href=url;a.download='ech0264-'+tab+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Export CSV généré.');}
+function exportCSV(){if(!filtered.length)return;const escape=v=>{let s=String(v??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return '"'+s.replaceAll('"','""')+'"';};const rows=tab==='resources'?[['IRI','Libellé','Langue','Types (IRI)','Nombre de triplets sortants dans la sélection','Propriété / valeurs affichées','Fichiers'],...filtered.map(v=>[v.term.value,getLabel(v.term),labelInfo(v.term),typesFor(v.term).map(t=>t.value).join(' | '),v.records.length,previewRelations(v).map(r=>r.q.predicate.value+' → '+getLabel(r.q.object)+' ['+termDisplay(r.q.object)+']').join(' | '),[...v.files].join(' | ')])]:[['Sujet','Prédicat','Objet','Type objet','Langue','Datatype','Graphe','Fichier'],...filtered.map(({q,file})=>[termDisplay(q.subject),q.predicate.value,termDisplay(q.object),q.object.termType,q.object.language||'',q.object.datatype?.value||'',q.graph?.value||'',file])];const csv='\uFEFF'+rows.map(r=>r.map(escape).join(';')).join('\r\n');const url=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8;'}));const a=el('a');a.href=url;a.download=REPO.split('/')[1]+'-'+tab+'.csv';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);toast('Export CSV généré.');}
 $('fileSearch').addEventListener('input',renderTree);$('rdfOnly').addEventListener('change',renderTree);$('allFiles').addEventListener('click',()=>{$('rdfOnly').checked=false;$('fileSearch').value='';selectScope('');});let searchTimer;$('query').addEventListener('input',()=>{clearTimeout(searchTimer);searchTimer=setTimeout(()=>{page=0;applyFilter();},160);});$('typeFilter').addEventListener('change',()=>{page=0;applyFilter();});$('propertyFilter').addEventListener('change',renderTable);$('showIds').addEventListener('change',()=>{renderTable();if(detailStack.length)renderDetail(detailStack.at(-1));});$('lang').addEventListener('change',()=>{lang=$('lang').value;page=0;buildTypes();applyFilter();if(detailStack.length)renderDetail(detailStack.at(-1));});$('pageSize').addEventListener('change',()=>{pageSize=Number($('pageSize').value);page=0;renderTable();});$('prev').addEventListener('click',()=>{if(page>0){page--;renderTable();}});$('next').addEventListener('click',()=>{if((page+1)*pageSize<filtered.length){page++;renderTable();}});$('exportBtn').addEventListener('click',exportCSV);$('reload').addEventListener('click',init);$('copySource').addEventListener('click',()=>copy($('sourceCode').textContent));$('closeDetail').addEventListener('click',closeDetail);$('backDetail').addEventListener('click',()=>{if(detailStack.length>1){detailStack.pop();renderDetail(detailStack.at(-1));}});$('overlay').addEventListener('click',e=>{if(e.target===$('overlay'))closeDetail();});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('overlay').hidden)closeDetail();if(e.key==='Tab'&&!$('overlay').hidden){const focusables=[...$('drawer').querySelectorAll('button:not([disabled]),a[href]')].filter(n=>n.getClientRects().length);if(!focusables.length)return;const first=focusables[0],last=focusables.at(-1);if(e.shiftKey&&(document.activeElement===first||document.activeElement===$('drawer'))){e.preventDefault();last.focus();}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus();}}});document.querySelectorAll('[data-tab]').forEach(b=>b.addEventListener('click',()=>{tab=b.dataset.tab;page=0;updateTabs();}));$('mobileFiles').addEventListener('click',()=>$('sidebar').classList.toggle('collapsed'));
-init();
+$('repoSelect').addEventListener('change',()=>chooseRepository($('repoSelect').value));
+$('repoForm').addEventListener('submit',e=>{e.preventDefault();chooseRepository($('repoInput').value);});
+let initialRepo=DEFAULT_REPO;try{const q=new URL(window.location.href).searchParams.get('repo');if(q)initialRepo=normalizeRepo(q);}catch{}
+setRepoIdentity(initialRepo);discoverRepositories();init();
 </script>
 </body>
 </html>
